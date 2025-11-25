@@ -1,0 +1,4216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>ZONE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="zone.jpg" type="image/png">
+<style>
+    :root {
+      --primary-color: #5c92ff;
+      --primary-dark: #3f6eb5;
+      --secondary-color: #3f4042;
+      --bg-color: #18191a;
+      --bg-light: #242526;
+      --text-color: #e4e6eb;
+      --text-secondary: #b0b3b8;
+      --border-color: #3a3b3c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body, html {
+      background: var(--bg-color);
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      margin: 0; 
+      padding: 0; 
+      min-height: 100vh;
+      color: var(--text-color);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .fb-navbar {
+      width: 100vw; 
+      background: var(--bg-light); 
+      height: 60px;
+      position: fixed; 
+      bottom: 0; 
+      left: 0; 
+      z-index: 1100;
+      display: flex; 
+      align-items: center; 
+      padding: 0 10px; 
+      user-select: none;
+      border-top: 1px solid var(--border-color);
+      justify-content: space-around;
+    }
+
+    .fb-navbar .nav-center {
+      display: flex; 
+      gap: 0; 
+      flex: 1; 
+      justify-content: space-around;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .fb-navbar .nav-center button {
+      background: none; 
+      border: none; 
+      color: var(--text-secondary);
+      font-size: 1.4rem; 
+      border-radius: 10px;
+      padding: 12px 16px; 
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      outline-offset: 2px; 
+      position: relative;
+      flex: 1;
+      max-width: 80px;
+    }
+
+    .fb-navbar .nav-center button.active {
+      color: var(--primary-color);
+    }
+
+    .fb-navbar .nav-center button:hover {
+      background: var(--border-color);
+      color: var(--primary-color);
+    }
+
+    .fb-navbar .nav-center .notification-badge {
+      position: absolute; 
+      top: 8px; 
+      right: 8px;
+      background: #ef4444; 
+      color: white;
+      border-radius: 50%; 
+      padding: 2px 6px;
+      font-size: 10px; 
+      font-weight: 700;
+      line-height: 1; 
+      min-width: 18px; 
+      height: 18px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    main.container-main {
+      max-width: 600px; 
+      margin: 0 auto 70px auto; 
+      padding: 15px;
+      min-height: calc(100vh - 70px);
+    }
+
+    #stories-section {
+      background: var(--bg-light); 
+      border-radius: 8px; 
+      border: 1px solid var(--border-color); 
+      padding: 16px 0;
+      margin-bottom: 16px;
+    }
+
+    .stories-container {
+      display: flex; 
+      gap: 10px; 
+      overflow-x: auto;
+      padding: 0 16px;
+      scrollbar-width: none;
+    }
+
+    .stories-container::-webkit-scrollbar { 
+      display: none; 
+    }
+
+    .story-item {
+      cursor: pointer; 
+      flex-shrink: 0; 
+      display: flex; 
+      flex-direction: column;
+      align-items: center; 
+      gap: 8px; 
+      width: 85px; 
+      text-align: center;
+    }
+
+    .story-item-avatar-wrapper {
+      width: 64px; 
+      height: 64px; 
+      border-radius: 50%; 
+      padding: 3px;
+      background: linear-gradient(45deg, var(--primary-color), #405d8f);
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .story-item:hover .story-item-avatar-wrapper { 
+      transform: scale(1.05); 
+    }
+
+    .story-item-avatar-wrapper.own-story { 
+      background: transparent; 
+      border: 2px dashed var(--primary-color); 
+    }
+
+    .story-item-avatar-wrapper.viewed { 
+      background: var(--text-secondary); 
+    }
+
+    .story-item .story-avatar {
+      width: 100%; 
+      height: 100%; 
+      border-radius: 50%; 
+      border: 2.5px solid var(--bg-light);
+      background-color: var(--bg-color);
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      font-weight: 600;
+      overflow: hidden;
+    }
+
+    .story-item .story-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .story-item .add-story-avatar { 
+      background-color: transparent; 
+      color: var(--primary-color); 
+      border: none; 
+    }
+
+    .story-item-username {
+      font-size: 13px; 
+      font-weight: 500; 
+      color: var(--text-secondary);
+      white-space: nowrap; 
+      overflow: hidden; 
+      text-overflow: ellipsis; 
+      width: 100%;
+    }
+
+    .new-post {
+      background: var(--bg-light); 
+      border-radius: 8px;
+      display: flex; 
+      flex-direction: column;
+      padding: 16px; 
+      margin-bottom: 16px; 
+      border: 1px solid var(--border-color);
+    }
+
+    .new-post-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .new-post #userAvatar {
+      width: 45px; 
+      height: 45px; 
+      border-radius: 50%; 
+      user-select: none;
+      background: var(--primary-color); 
+      flex-shrink: 0; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      font-weight: 600; 
+      font-size: 1.1rem; 
+      color: white;
+      overflow: hidden;
+    }
+
+    .new-post #userAvatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    #postText {
+      flex: 1; 
+      min-height: 45px; 
+      border: none; 
+      border-radius: 22px; 
+      padding: 12px 15px; 
+      font-size: 16px; 
+      resize: none;
+      background: var(--secondary-color);
+      color: var(--text-color);
+      outline: none;
+      font-family: inherit;
+    }
+
+    #postText::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .post-options {
+      display: flex;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .media-option-btn {
+      background: var(--border-color);
+      border: none;
+      color: var(--text-secondary);
+      padding: 8px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .media-option-btn:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .media-preview {
+      margin: 12px 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .media-preview img,
+    .media-preview video {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .remove-media {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #postBtn {
+      margin-top: 12px; 
+      border-radius: 8px; 
+      background: var(--primary-color); 
+      color: white; 
+      font-weight: 600;
+      padding: 12px 28px; 
+      font-size: 15px; 
+      border: none;
+      cursor: pointer; 
+      transition: background 0.17s ease;
+      user-select: none; 
+      width: 100%;
+    }
+
+    #postBtn:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    #postBtn:disabled {
+      background: #4e4f50; 
+      color: #fff; 
+      cursor: not-allowed;
+    }
+
+    .post-card {
+      background: var(--bg-light); 
+      border-radius: 8px;
+      margin-bottom: 16px; 
+      border: 1px solid var(--border-color); 
+      overflow: hidden;
+      transition: background 0.2s ease; 
+    }
+
+    .post-card:hover {
+      background: #2f3031;
+    }
+
+    .post-header {
+      display: flex; 
+      align-items: center; 
+      gap: 12px; 
+      padding: 16px 16px 6px 16px;
+      cursor: pointer;
+    }
+
+    .post-avatar {
+      width: 45px; 
+      height: 45px; 
+      border-radius: 50%;
+      background: var(--primary-color); 
+      user-select: none; 
+      flex-shrink: 0;
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      font-weight: 600; 
+      color: white;
+      overflow: hidden;
+    }
+
+    .post-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .post-user-info {
+      display: flex; 
+      flex-direction: column; 
+      line-height: 1.15; 
+      font-size: 13px;
+    }
+
+    .post-username {
+      font-weight: 700; 
+      color: var(--text-color); 
+      font-size: 16px;
+    }
+
+    .post-date {
+      margin-top: 1.5px; 
+      color: var(--text-secondary); 
+      font-size: 12px; 
+      user-select: none;
+    }
+
+    .post-body {
+      padding: 0 16px 12px 16px;
+      white-space: pre-wrap; 
+      word-break: break-word; 
+      line-height: 1.5; 
+      font-size: 15px; 
+      color: var(--text-color);
+    }
+
+    .post-media {
+      padding: 0 16px 12px 16px;
+      text-align: center;
+    }
+
+    .post-media img,
+    .post-media video {
+      max-width: 100%;
+      max-height: 400px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .post-feedback {
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center;
+      padding: 8px 16px; 
+      font-size: 13px; 
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .reaction-summary { 
+      display: flex; 
+      align-items: center; 
+      gap: 4px; 
+    }
+
+    .reaction-summary .emoji-icon { 
+      font-size: 16px; 
+    }
+
+    .post-actions {
+      display: flex; 
+      border-top: 1px solid var(--border-color); 
+      position: relative;
+    }
+
+    .post-actions button {
+      flex: 1; 
+      border: none; 
+      background: none; 
+      color: var(--text-secondary);
+      font-size: 15px; 
+      font-weight: 600; 
+      padding: 10px 0; 
+      text-align: center;
+      border-radius: 7px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      gap: 6px; 
+      cursor: pointer; 
+      transition: all 0.14s;
+      user-select: none; 
+      outline-offset: 2px;
+    }
+
+    .post-actions button:hover { 
+      background: var(--border-color); 
+    }
+
+    .post-actions button.reacted-gostei { color: var(--primary-color); }
+    .post-actions button.reacted-amei { color: #f33e58; }
+    .post-actions button.reacted-haha { color: #f7b125; }
+    .post-actions button.reacted-fogo { color: #FF4500; }
+    .post-actions button.reacted-grr { color: #DC2626; }
+    .post-actions button.reacted-triste { color: #b0b3b8; }
+    .post-actions button.reacted-naogostei { color: #8B4513; }
+
+    .reaction-palette {
+      position: absolute; 
+      bottom: 100%; 
+      left: 10px;
+      background: #3f4042; 
+      border-radius: 50px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5); 
+      padding: 6px 8px;
+      display: flex; 
+      gap: 8px; 
+      transform: translateY(-10px) scale(0.8);
+      opacity: 0; 
+      pointer-events: none; 
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .reaction-palette.visible {
+      transform: translateY(0) scale(1); 
+      opacity: 1; 
+      pointer-events: auto;
+    }
+
+    .reaction-palette .emoji-btn {
+      font-size: 24px; 
+      cursor: pointer; 
+      transition: transform 0.15s ease;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .reaction-palette .emoji-btn:hover { 
+      transform: scale(1.3); 
+    }
+
+    .comments-section {
+      background: var(--bg-color); 
+      border-radius: 0 0 8px 8px;
+      padding: 12px 16px 16px 16px; 
+      font-size: 14.6px;
+      border-top: 1px solid var(--border-color); 
+      max-height: 300px; 
+      overflow-y: auto;
+    }
+
+    .comment-item {
+      display: flex; 
+      gap: 8px; 
+      margin-bottom: 12px;
+      align-items: flex-start;
+    }
+
+    .comment-avatar {
+      width: 36px; 
+      height: 36px; 
+      border-radius: 50%;
+      background: var(--border-color); 
+      color: var(--text-color); 
+      font-weight: 700;
+      font-size: 16px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      user-select: none; 
+      flex-shrink: 0; 
+      margin-top: 4px;
+      overflow: hidden;
+    }
+
+    .comment-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .comment-content {
+      flex: 1; 
+      background: var(--secondary-color); 
+      border-radius: 18px; 
+      padding: 8px 14px;
+    }
+
+    .comment-header {
+      display: flex; 
+      align-items: baseline; 
+      gap: 8px; 
+      margin-bottom: 3px;
+    }
+
+    .comment-user {
+      font-weight: 700; 
+      color: var(--text-color); 
+      font-size: 14px; 
+      line-height: 1;
+    }
+
+    .comment-date {
+      font-size: 12px; 
+      color: var(--text-secondary); 
+      user-select: none;
+    }
+
+    .comment-text {
+      color: var(--text-color); 
+      white-space: pre-wrap; 
+      word-break: break-word; 
+      font-size: 14px;
+    }
+
+    .comment-box {
+      margin-top: 5px; 
+      display: flex; 
+      gap: 6px; 
+      align-items: center;
+    }
+
+    .comment-box textarea {
+      flex: 1; 
+      border-radius: 18px; 
+      border: 1px solid var(--border-color);
+      padding: 7px 11px; 
+      font-size: 14px; 
+      resize: none;
+      margin-bottom: 3px; 
+      outline-offset: -2px; 
+      min-height: 40px;
+      background: var(--bg-light); 
+      color: var(--text-color);
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .comment-box textarea:focus {
+      border-color: var(--primary-color); 
+      outline: none; 
+      background: #2f3031;
+    }
+
+    .comment-box button {
+      background: none; 
+      color: var(--primary-color); 
+      border: none;
+      border-radius: 50%; 
+      padding: 8px; 
+      font-size: 18px;
+      font-weight: 600; 
+      cursor: pointer; 
+      transition: background 0.2s ease;
+      user-select: none; 
+      width: 40px; 
+      height: 40px; 
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .comment-box button:hover {
+      background: var(--border-color);
+    }
+
+    #friends-section {
+      display: none;
+    }
+
+    .tabs {
+      display: flex; 
+      background: #3f4042; 
+      border-radius: 8px; 
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      flex: 1; 
+      text-align: center; 
+      padding: 10px; 
+      border: none;
+      background: transparent; 
+      color: var(--text-secondary);
+      font-weight: 600; 
+      font-size: 15px; 
+      border-radius: 6px;
+      cursor: pointer; 
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-light); 
+      color: var(--primary-color);
+    }
+
+    .user-list {
+      display: flex; 
+      flex-direction: column; 
+      gap: 12px;
+    }
+
+    .user-card {
+      background: var(--bg-light); 
+      border-radius: 8px;
+      display: flex; 
+      align-items: center; 
+      padding: 16px;
+      gap: 16px; 
+      transition: all 0.3s ease;
+      border: 1px solid var(--border-color);
+    }
+
+    .user-card:hover {
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+
+    .user-avatar {
+      width: 60px; 
+      height: 60px; 
+      border-radius: 50%;
+      background-color: var(--primary-color); 
+      color: white;
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      font-size: 1.8rem; 
+      font-weight: 700; 
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .user-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .user-info {
+      flex-grow: 1;
+      overflow: hidden;
+    }
+
+    .user-displayname {
+      font-weight: 600; 
+      font-size: 17px; 
+      color: var(--text-color);
+      white-space: nowrap; 
+      overflow: hidden; 
+      text-overflow: ellipsis;
+    }
+
+    .user-subtext {
+      font-size: 14px; 
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .user-actions {
+      display: flex; 
+      gap: 8px; 
+      flex-shrink: 0;
+    }
+
+    .btn-action {
+      display: flex; 
+      align-items: center; 
+      gap: 6px;
+      padding: 8px 16px; 
+      font-size: 14px; 
+      border-radius: 6px;
+      font-weight: 600; 
+      cursor: pointer; 
+      border: none;
+      transition: opacity 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-action i {
+      font-size: 1.1em;
+    }
+
+    .btn-action:hover { 
+      opacity: 0.85; 
+    }
+
+    .btn-send-request { 
+      background-color: var(--primary-color); 
+      color: white; 
+    }
+
+    .btn-accept { 
+      background-color: #34A853; 
+      color: white; 
+    }
+
+    .btn-decline { 
+      background-color: #EA4335; 
+      color: white; 
+    }
+
+    .btn-friend { 
+      background-color: #3f4042; 
+      color: var(--text-secondary); 
+      cursor: default; 
+    }
+
+    #chat-section {
+      display: none;
+    }
+
+    .container-chat-main {
+      display: flex; 
+      flex-direction: column; 
+      max-width: 600px;
+      margin: 0 auto 70px auto; 
+      height: calc(100vh - 70px); 
+      background: var(--bg-light); 
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    #friendsListContainer {
+      width: 100%; 
+      flex-shrink: 0; 
+      background: var(--bg-light);
+      border-bottom: 1px solid var(--border-color);
+      display: flex; 
+      flex-direction: column; 
+      overflow-y: auto;
+    }
+
+    #friendsListContainer h3 {
+      padding: 20px 20px 10px; 
+      margin: 0; 
+      font-size: 1.3rem; 
+      font-weight: 700;
+      color: var(--text-color);
+    }
+
+    .chat-item {
+      display: flex; 
+      align-items: center; 
+      gap: 12px; 
+      padding: 12px 20px;
+      cursor: pointer; 
+      border-bottom: 1px solid #3f4042;
+      transition: background-color 0.2s ease; 
+      position: relative;
+    }
+
+    .chat-item:hover { 
+      background-color: #2f3031; 
+    }
+
+    .chat-item.active { 
+      background-color: #3f4042; 
+    }
+
+    .avatar {
+      width: 48px; 
+      height: 48px; 
+      border-radius: 50%;
+      background: var(--primary-color); 
+      color: #fff;
+      font-weight: 600; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      font-size: 1.2rem; 
+      position: relative; 
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .avatar .online-status {
+      position: absolute; 
+      bottom: 1px; 
+      right: 1px; 
+      width: 12px; 
+      height: 12px;
+      background: #95a5a6; 
+      border: 2px solid var(--bg-light); 
+      border-radius: 50%;
+      transition: background-color 0.3s ease;
+    }
+
+    .avatar .online-status.online { 
+      background: #2ecc71; 
+    }
+
+    .details .name { 
+      font-weight: 600; 
+      font-size: 1rem; 
+      color: var(--text-color); 
+    }
+
+    .details .last-message { 
+      font-size: 0.85rem; 
+      color: var(--text-secondary); 
+      margin-top: 3px; 
+      white-space: nowrap; 
+      overflow: hidden; 
+      text-overflow: ellipsis; 
+      max-width: 250px; 
+    }
+
+    .chat-panel {
+      flex: 1; 
+      display: none; 
+      flex-direction: column; 
+      position: relative; 
+      overflow: hidden;
+    }
+
+    .chat-header {
+      display: flex; 
+      align-items: center; 
+      gap: 15px; 
+      padding: 10px 20px 10px 60px; 
+      border-bottom: 1px solid var(--border-color); 
+      background: var(--bg-light);
+      font-size: 1.1rem; 
+      font-weight: 600; 
+      color: var(--text-color);
+      flex-shrink: 0; 
+      position: relative;
+    }
+
+    .chat-messages {
+      flex: 1; 
+      min-height: 0; 
+      padding: 20px; 
+      display: flex; 
+      flex-direction: column; 
+      gap: 4px; 
+      overflow-y: auto; 
+      background-color: var(--bg-color);
+    }
+
+    .message {
+      max-width: 75%; 
+      padding: 10px 16px; 
+      border-radius: 20px; 
+      font-size: 0.95rem;
+      line-height: 1.5; 
+      word-wrap: break-word; 
+      margin-bottom: 8px;
+      display: flex; 
+      flex-direction: column;
+    }
+
+    .message.own { 
+      align-self: flex-end; 
+      background: var(--primary-color); 
+      color: #fff; 
+      border-radius: 20px 5px 20px 20px; 
+    }
+
+    .message.other { 
+      align-self: flex-start; 
+      background: var(--bg-light); 
+      color: var(--text-color); 
+      border: 1px solid var(--border-color); 
+      border-radius: 5px 20px 20px 20px; 
+    }
+
+    .message-footer { 
+      display: flex; 
+      align-items: flex-end; 
+      gap: 8px; 
+      align-self: flex-end; 
+      margin-top: 5px; 
+    }
+
+    .timestamp { 
+      font-size: 0.7rem; 
+      font-weight: 500; 
+      color: rgba(255,255,255,0.8); 
+    }
+
+    .message.other .timestamp { 
+      color: var(--text-secondary); 
+    }
+
+    .message-status { 
+      font-size: 0.8rem; 
+      color: rgba(255,255,255,0.8); 
+    }
+
+    .message-status.read { 
+      color: #53bdeb; 
+    }
+
+    .chat-input-area {
+      padding: 10px 15px; 
+      background: var(--bg-light); 
+      border-top: 1px solid var(--border-color);
+      display: flex; 
+      gap: 10px; 
+      align-items: center; 
+      flex-shrink: 0;
+    }
+
+    .chat-input-area textarea {
+      flex: 1; 
+      resize: none; 
+      background: #3f4042; 
+      border-radius: 20px;
+      border: 1px solid #3f4042; 
+      padding: 10px 18px; 
+      font-size: 1rem; 
+      max-height: 100px;
+      outline: none; 
+      transition: border-color 0.2s; 
+      color: var(--text-color);
+      font-family: inherit;
+    }
+
+    .chat-input-area textarea:focus { 
+      border-color: var(--primary-color); 
+      background: #3f4042; 
+    }
+
+    .chat-input-area button.send-btn {
+      background: var(--primary-color); 
+      border: none; 
+      color: #fff;
+      width: 42px; 
+      height: 42px; 
+      border-radius: 50%; 
+      cursor: pointer;
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      font-size: 1rem; 
+      transition: background 0.2s ease; 
+      flex-shrink: 0;
+    }
+
+    .chat-input-area button.send-btn:hover { 
+      background-color: var(--primary-dark); 
+    }
+
+    #closeChatBtn {
+      position: absolute; 
+      top: 50%; 
+      transform: translateY(-50%); 
+      left: 15px; 
+      z-index: 20;
+      width: 36px; 
+      height: 36px; 
+      border-radius: 50%; 
+      background-color: transparent;
+      color: var(--text-secondary); 
+      border: none; 
+      cursor: pointer;
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      font-size: 1.2rem;
+      transition: background-color 0.2s ease;
+    }
+
+    #closeChatBtn:hover { 
+      background-color: rgba(255,255,255,0.1); 
+    }
+
+    #notifications-section {
+      display: none;
+    }
+
+    .notifications-card {
+      background: var(--bg-light); 
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .page-title {
+      font-size: 1.5rem; 
+      font-weight: 700; 
+      margin-bottom: 25px; 
+      text-align: center;
+      padding: 25px 25px 0;
+    }
+
+    .notification-list {
+      padding: 10px 0;
+    }
+
+    .notification-item {
+      display: flex; 
+      align-items: center; 
+      gap: 16px;
+      padding: 14px 20px; 
+      border-bottom: 1px solid var(--border-color);
+      cursor: pointer; 
+      transition: background-color 0.2s ease;
+    }
+
+    .notification-item:last-child { 
+      border-bottom: none; 
+    }
+
+    .notification-item:hover { 
+      background-color: #2f3031; 
+    }
+
+    .notification-item.unread { 
+      background-color: #3f4042; 
+    }
+
+    .notification-icon {
+      width: 50px; 
+      height: 50px; 
+      border-radius: 50%; 
+      flex-shrink: 0;
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      font-size: 1.5rem; 
+      color: white;
+      overflow: hidden;
+    }
+
+    .notification-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .notification-icon.like { background-color: var(--primary-color); }
+    .notification-icon.comment { background-color: #1877F2; }
+    .notification-icon.friend { background-color: #34A853; }
+    .notification-icon.user { background-color: #65676B; }
+
+    .notification-content {
+      flex-grow: 1;
+    }
+
+    .notification-text {
+      color: var(--text-color); 
+      line-height: 1.4;
+    }
+
+    .notification-date {
+      font-size: 12px; 
+      color: var(--text-secondary); 
+      margin-top: 4px;
+    }
+
+    #live-section {
+      display: none;
+    }
+
+    .live-card {
+      background: var(--bg-light);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      padding: 25px 30px;
+    }
+
+    .live-actions {
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .btn-start-live {
+      background: linear-gradient(45deg, #FF0000, #FF6B6B);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-start-live:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+    }
+
+    .lives-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .live-item {
+      background: var(--bg-color);
+      border-radius: 8px;
+      padding: 20px;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .live-item:hover {
+      background: #2f3031;
+      transform: translateY(-2px);
+    }
+
+    .live-item-active {
+      border-left: 4px solid #FF0000;
+    }
+
+    .live-streamer-avatar-small {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .live-streamer-avatar-small img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .live-item-info {
+      flex: 1;
+    }
+
+    .live-item-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--text-color);
+      margin-bottom: 5px;
+    }
+
+    .live-item-streamer {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .live-item-stats {
+      display: flex;
+      gap: 15px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .live-badge {
+      background: #FF0000;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-left: auto;
+    }
+
+    .modal-live {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content-live {
+      background: var(--bg-light);
+      border-radius: 12px;
+      padding: 30px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .form-control-live {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-family: inherit;
+      margin-bottom: 15px;
+    }
+
+    .form-control-live:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    .modal-actions-live {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    .btn-cancel-live {
+      background: var(--border-color);
+      color: var(--text-color);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-confirm-live {
+      background: linear-gradient(45deg, #FF0000, #FF6B6B);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .modal-live-player {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      z-index: 3000;
+      display: none;
+    }
+
+    .live-player-container {
+      display: flex;
+      flex-direction: row;
+      height: 100%;
+      background: #000;
+    }
+
+    .live-player-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+      background: rgba(0,0,0,0.8);
+      border-bottom: 1px solid #333;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+    }
+
+    .live-streamer-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .live-streamer-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      overflow: hidden;
+    }
+
+    .live-streamer-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .live-streamer-name {
+      font-weight: 600;
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    .live-viewer-count {
+      color: #ccc;
+      font-size: 0.9rem;
+    }
+
+    .btn-close-live {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-close-live:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .live-video-container {
+      flex: 1;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .live-video-placeholder {
+      text-align: center;
+      color: #666;
+    }
+
+    .live-video-placeholder i {
+      font-size: 4rem;
+      margin-bottom: 15px;
+      display: block;
+      color: #FF0000;
+    }
+
+    .live-video-placeholder p {
+      font-size: 1.2rem;
+      color: #ccc;
+    }
+
+    .live-player-controls {
+      padding: 15px 20px;
+      background: rgba(0,0,0,0.8);
+      border-top: 1px solid #333;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+    }
+
+    .live-actions-bar {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .live-action-btn {
+      background: none;
+      border: none;
+      color: #ccc;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 1rem;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .live-action-btn:hover {
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+
+    .live-action-btn.active {
+      color: #FF0000;
+    }
+
+    .live-chat-container {
+      width: 350px;
+      background: #111;
+      border-left: 1px solid #333;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .live-chat-messages {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .live-chat-message {
+      background: rgba(255,255,255,0.1);
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    .live-chat-message .user {
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-right: 5px;
+    }
+
+    .live-chat-input {
+      padding: 15px;
+      border-top: 1px solid #333;
+      display: flex;
+      gap: 10px;
+    }
+
+    .live-chat-input input {
+      flex: 1;
+      background: #222;
+      border: 1px solid #333;
+      border-radius: 20px;
+      padding: 10px 15px;
+      color: white;
+      outline: none;
+    }
+
+    .live-chat-input input:focus {
+      border-color: var(--primary-color);
+    }
+
+    .live-chat-input button {
+      background: var(--primary-color);
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-subtitle {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 25px 0 15px 0;
+      color: var(--text-color);
+    }
+
+    #settings-section {
+      display: none;
+    }
+
+    .settings-card {
+      background: var(--bg-light); 
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      padding: 25px 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block; 
+      font-weight: 600; 
+      margin-bottom: 8px;
+    }
+
+    .form-control-settings {
+      width: 100%; 
+      padding: 12px 15px; 
+      border-radius: 8px; 
+      border: 1px solid var(--border-color); 
+      background: #3f4042; 
+      color: var(--text-color);
+      font-family: inherit;
+    }
+
+    .settings-btn-save {
+      background: var(--primary-color); 
+      color: white; 
+      border: none; 
+      padding: 12px 28px; 
+      font-size: 1rem; 
+      font-weight: 600; 
+      border-radius: 8px; 
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .settings-btn-save:hover {
+      background: var(--primary-dark);
+    }
+
+    #profile-section {
+      display: none;
+    }
+
+    .profile-card {
+      background: var(--bg-light); 
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      position: relative; 
+      margin-bottom: 30px; 
+      overflow: hidden;
+    }
+
+    .profile-header {
+      display: flex; 
+      align-items: center; 
+      padding: 25px; 
+      gap: 20px;
+    }
+
+    .profile-page-avatar {
+      width: 90px; 
+      height: 90px; 
+      border-radius: 50%; 
+      border: 4px solid var(--bg-light); 
+      flex-shrink: 0; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      font-size: 2.5rem; 
+      font-weight: 700; 
+      background: var(--primary-color); 
+      color: white;
+      overflow: hidden;
+    }
+
+    .profile-page-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .profile-name {
+      font-size: 1.8rem; 
+      font-weight: 700; 
+      margin: 0;
+    }
+
+    .profile-subtext {
+      font-size: 0.9rem; 
+      color: var(--text-secondary); 
+      display: block;
+    }
+
+    .profile-stats {
+      display: flex; 
+      border-top: 1px solid var(--border-color);
+    }
+
+    .stat-item {
+      flex: 1; 
+      text-align: center; 
+      padding: 15px 10px; 
+      border-left: 1px solid var(--border-color);
+    }
+
+    .stat-item:first-child {
+      border-left: none;
+    }
+
+    .stat-value {
+      display: block; 
+      font-size: 1.4rem; 
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 0.85rem; 
+      color: var(--text-secondary);
+    }
+
+    .profile-actions {
+      padding: 15px 25px; 
+      border-top: 1px solid var(--border-color); 
+      display: flex; 
+      gap: 10px;
+    }
+
+    .profile-posts-title {
+      font-size: 1.2rem; 
+      font-weight: 700; 
+      margin-bottom: 15px; 
+      padding: 0 15px;
+    }
+
+    #closeProfileBtn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--text-color);
+      font-size: 2rem;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: background 0.2s ease;
+    }
+
+    #closeProfileBtn:hover {
+      background: var(--border-color);
+    }
+
+    #story-creator-modal {
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%;
+      z-index: 1300; 
+      display: none; 
+      align-items: center; 
+      justify-content: center;
+      background: rgba(0,0,0,0.8);
+    }
+
+    .story-creator-content {
+      background: var(--bg-light); 
+      width: 90%; 
+      max-width: 450px;
+      border-radius: 12px; 
+      padding: 25px; 
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+
+    .story-preview {
+      height: 350px; 
+      border-radius: 8px; 
+      margin-bottom: 20px; 
+      display: flex;
+      padding: 20px; 
+      align-items: center; 
+      justify-content: center;
+      background-color: var(--primary-color); 
+      transition: background-color 0.3s;
+    }
+
+    .story-preview textarea {
+      width: 100%; 
+      height: 100%; 
+      background: transparent; 
+      border: none;
+      resize: none; 
+      text-align: center; 
+      font-size: 1.8rem; 
+      font-weight: 700;
+      outline: none; 
+      color: white;
+      font-family: inherit;
+    }
+
+    .story-controls { 
+      display: flex; 
+      justify-content: space-around; 
+      margin-bottom: 25px; 
+    }
+
+    .control-group label { 
+      display: block; 
+      margin-bottom: 5px; 
+      font-weight: 500; 
+    }
+
+    .control-group input[type="color"] { 
+      width: 50px; 
+      height: 30px; 
+      border: 1px solid var(--border-color); 
+      padding: 2px; 
+      border-radius: 6px; 
+      cursor: pointer; 
+    }
+
+    .story-creator-actions { 
+      display: flex; 
+      gap: 10px; 
+      justify-content: flex-end; 
+    }
+
+    .story-creator-actions button { 
+      padding: 10px 20px; 
+      border-radius: 6px; 
+      font-weight: 600; 
+      cursor: pointer; 
+      border: none; 
+      font-family: inherit;
+    }
+
+    .story-creator-actions .btn-cancel { 
+      background-color: var(--border-color); 
+      color: var(--text-color); 
+    }
+
+    .story-creator-actions .btn-post { 
+      background-color: var(--primary-color); 
+      color: white; 
+    }
+
+    #story-viewer-modal {
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%;
+      z-index: 1400; 
+      display: none; 
+      flex-direction: column;
+      background: #111;
+    }
+
+    .story-viewer-container {
+      position: relative; 
+      width: 100%; 
+      height: 100%; 
+      max-width: 450px;
+      margin: auto; 
+      display: flex; 
+      flex-direction: column; 
+      overflow: hidden;
+    }
+
+    .story-progress-bars { 
+      position: absolute; 
+      top: 8px; 
+      left: 8px; 
+      right: 8px; 
+      display: flex; 
+      gap: 4px; 
+      z-index: 10; 
+    }
+
+    .progress-bar-item { 
+      flex: 1; 
+      height: 3px; 
+      background-color: rgba(255,255,255,0.4); 
+      border-radius: 3px; 
+      overflow: hidden; 
+    }
+
+    .progress-bar-fill { 
+      height: 100%; 
+      background-color: white; 
+      width: 0%; 
+      transition: width 0.1s linear;
+    }
+
+    .story-info {
+      position: absolute; 
+      top: 20px; 
+      left: 15px; 
+      display: flex; 
+      align-items: center; 
+      gap: 12px; 
+      z-index: 10;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.5), transparent); 
+      padding-right: 50px;
+    }
+
+    .story-user { 
+      display: flex; 
+      align-items: center; 
+      gap: 8px; 
+    }
+
+    .story-user .story-avatar { 
+      width: 40px; 
+      height: 40px; 
+      border-radius: 50%; 
+      overflow: hidden;
+    }
+
+    .story-user .story-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .story-user .story-username { 
+      color: white; 
+      font-weight: 600; 
+      font-size: 14px;
+    }
+
+    .story-timestamp { 
+      color: #eee; 
+      font-size: 13px; 
+    }
+
+    .story-close-btn {
+      position: absolute; 
+      top: 15px; 
+      right: 15px; 
+      z-index: 11;
+      background: rgba(0,0,0,0.3); 
+      border: none; 
+      color: white;
+      font-size: 1.8rem; 
+      cursor: pointer; 
+      width: 36px; 
+      height: 36px;
+      border-radius: 50%; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+    }
+
+    .story-nav-btn {
+      position: absolute; 
+      top: 50%; 
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.2); 
+      color: white; 
+      border: none;
+      border-radius: 50%; 
+      width: 40px; 
+      height: 40px; 
+      font-size: 1.5rem;
+      cursor: pointer; 
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-nav-btn#story-prev { 
+      left: 10px; 
+    }
+
+    .story-nav-btn#story-next { 
+      right: 10px; 
+    }
+
+    .story-content-area {
+      flex-grow: 1; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      width: 100%; 
+      padding: 20px; 
+      text-align: center;
+    }
+
+    .story-text {
+      font-size: clamp(1.5rem, 5vw, 2.2rem); 
+      font-weight: 700; 
+      line-height: 1.4; 
+      color: white;
+      word-wrap: break-word; 
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+      padding: 20px;
+    }
+
+    .story-footer {
+      position: absolute; 
+      bottom: 0; 
+      left: 0; 
+      width: 100%; 
+      z-index: 10;
+      padding: 15px; 
+      background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+    }
+
+    .story-reaction-bar { 
+      display: flex; 
+      justify-content: center; 
+      gap: 15px; 
+    }
+
+    .reaction-btn { 
+      background: none; 
+      border: none; 
+      font-size: 24px; 
+      cursor: pointer; 
+      transition: transform 0.2s ease; 
+      padding: 8px;
+    }
+
+    .reaction-btn:hover { 
+      transform: scale(1.3); 
+    }
+
+    .story-viewers {
+      margin-top: 10px; 
+      text-align: center; 
+      color: white;
+      font-size: 14px; 
+      cursor: pointer;
+    }
+
+    .viewers-list {
+      position: absolute; 
+      bottom: 60px; 
+      left: 50%; 
+      transform: translateX(-50%);
+      background: var(--bg-light); 
+      color: var(--text-color); 
+      padding: 10px;
+      border-radius: 8px; 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      width: 80%; 
+      max-width: 300px; 
+      max-height: 200px; 
+      overflow-y: auto; 
+      display: none;
+    }
+
+    .viewer-item { 
+      display: flex; 
+      align-items: center; 
+      gap: 10px; 
+      padding: 5px; 
+    }
+
+    .viewer-avatar { 
+      width: 32px; 
+      height: 32px; 
+      border-radius: 50%; 
+      overflow: hidden; 
+    }
+
+    .viewer-avatar img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      border-radius: 50%; 
+    }
+
+    .viewer-name { 
+      font-weight: 600; 
+    }
+
+    .reaction-emoji { 
+      margin-left: auto; 
+      font-size: 18px; 
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-secondary);
+      padding: 40px 20px;
+      font-size: 16px;
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      color: #ced0d4;
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    #toastContainer {
+      position: fixed; 
+      top: 20px; 
+      right: 20px; 
+      z-index: 2000;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    @media (max-width: 768px) {
+      .fb-navbar {
+        padding: 0 5px;
+      }
+      
+      .fb-navbar .nav-center button {
+        padding: 12px 14px;
+        font-size: 1.3rem;
+      }
+      
+      main.container-main {
+        padding: 10px;
+        margin-bottom: 70px;
+      }
+      
+      .container-chat-main {
+        margin: 0 10px 70px 10px;
+        height: calc(100vh - 70px);
+      }
+      
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+      }
+      
+      .user-actions {
+        flex-direction: column;
+      }
+      
+      .live-player-container {
+        flex-direction: column;
+      }
+      
+      .live-chat-container {
+        width: 100%;
+        height: 300px;
+        border-left: none;
+        border-top: 1px solid #333;
+      }
+      
+      .modal-content-live {
+        margin: 20px;
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .story-creator-content {
+        width: 95%;
+        padding: 20px;
+      }
+      
+      .settings-card {
+        padding: 20px;
+      }
+      
+      .profile-stats {
+        flex-direction: column;
+      }
+      
+      .stat-item {
+        border-left: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+      
+      .stat-item:last-child {
+        border-bottom: none;
+      }
+    }
+</style>
+</head>
+<body>
+<nav class="fb-navbar" role="navigation" aria-label="Barra de navegação">
+  <div class="nav-center" role="menubar" aria-label="Menu principal">
+    <button id="btnHome" class="active" aria-current="page" aria-label="Home" title="Home" role="menuitem"><i class="fas fa-home"></i></button>
+    <button id="btnFriends" aria-label="Amigos" title="Amigos" role="menuitem">
+      <i class="fas fa-user-friends"></i>
+      <span id="friends-notification-badge" class="notification-badge hidden">0</span>
+    </button>
+    <button id="btnChat" aria-label="Chat" title="Chat" role="menuitem">
+      <i class="fas fa-comment-dots"></i>
+      <span id="chat-notification-badge" class="notification-badge hidden">0</span>
+    </button>
+    <button id="btnLive" aria-label="Live" title="Live" role="menuitem">
+      <i class="fas fa-broadcast-tower"></i>
+    </button>
+    <button id="btnNotifications" aria-label="Notificações" title="Notificações" role="menuitem">
+        <i class="fas fa-bell"></i>
+        <span id="notifications-badge" class="notification-badge hidden">0</span>
+    </button>
+    <button id="btnSettings" aria-label="Configurações" title="Configurações" role="menuitem"><i class="fas fa-cog"></i></button>
+  </div>
+</nav>
+
+<main class="container-main" role="main">
+  <section id="home-section">
+    <section id="stories-section" aria-label="Stories">
+      <div id="stories-container" class="stories-container"></div>
+    </section>
+    
+    <section class="new-post mb-4" aria-label="Nova publicação">
+        <div class="new-post-top">
+            <div id="userAvatar"></div>
+            <textarea id="postText" placeholder="Qual é a boa, mais velho?" aria-label="Escreva sua publicação" rows="1"></textarea>
+        </div>
+        
+        <div class="post-options">
+          <button type="button" class="media-option-btn" id="addPhotoBtn">
+            <i class="fas fa-image"></i> Foto
+          </button>
+          <button type="button" class="media-option-btn" id="addVideoBtn">
+            <i class="fas fa-video"></i> Vídeo
+          </button>
+        </div>
+        
+        <div class="media-preview" id="mediaPreview"></div>
+        
+        <button id="postBtn" class="mt-2" disabled>Publicar</button>
+    </section>
+    
+    <section id="postsContainer" aria-live="polite" aria-label="Feed de publicações"></section>
+  </section>
+
+  <section id="chat-section" class="container-chat-main">
+    <section id="friendsListContainer" aria-label="Lista de amigos para chat"></section>
+    <section class="chat-panel" aria-label="Área de chat">
+      <div class="chat-header" id="chatHeader">
+        <button id="closeChatBtn"><i class="fas fa-arrow-left"></i></button>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <form class="chat-input-area" id="chatForm">
+        <textarea id="inputMessage" rows="1" placeholder="Escreve aí, kota..."></textarea>
+        <button type="submit" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+      </form>
+    </section>
+  </section>
+
+  <section id="friends-section">
+      <nav class="tabs" role="tablist">
+        <button id="tabPeople" class="tab-btn active" role="tab">Pessoas</button>
+        <button id="tabRequests" class="tab-btn" role="tab">Pedidos</button>
+        <button id="tabFriends" class="tab-btn" role="tab">Amigos</button>
+      </nav>
+      <section id="peoplePanel" class="user-list" role="tabpanel"></section>
+      <section id="requestsPanel" class="user-list" role="tabpanel" hidden></section>
+      <section id="friendsPanel" class="user-list" role="tabpanel" hidden></section>
+  </section>
+
+  <section id="notifications-section">
+    <div class="notifications-card">
+      <h2 class="page-title">Notificações</h2>
+      <div id="notificationList" class="notification-list"></div>
+    </div>
+  </section>
+
+  <section id="live-section">
+    <div class="live-card">
+      <h2 class="page-title">Transmissões ao Vivo</h2>
+      
+      <div class="live-actions">
+        <button id="startLiveBtn" class="btn-start-live">
+          <i class="fas fa-broadcast-tower"></i> Iniciar Live
+        </button>
+      </div>
+
+      <div id="activeLivesContainer" class="lives-container"></div>
+      
+      <h3 class="section-subtitle">Transmissões Ativas</h3>
+      <div id="liveStreamsContainer" class="lives-container"></div>
+    </div>
+  </section>
+
+  <section id="settings-section">
+    <div class="settings-card">
+      <h2 class="page-title">Configurações do Perfil</h2>
+      <div class="form-group">
+        <label for="settingsDisplayName">Nome de Exibição</label>
+        <input type="text" id="settingsDisplayName" class="form-control-settings">
+      </div>
+      <div class="form-actions">
+        <button id="saveSettingsBtn" class="settings-btn-save">Salvar</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="profile-section">
+      <div class="profile-card">
+        <button id="closeProfileBtn" class="close-btn">&times;</button>
+        <div class="profile-header">
+           <div id="profileAvatar" class="profile-page-avatar"></div>
+          <div>
+            <h2 id="profileDisplayName" class="profile-name"></h2>
+            <span id="profileEmail" class="profile-subtext"></span>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div class="stat-item">
+            <span class="stat-value" id="profilePostCount">0</span>
+            <span class="stat-label">Publicações</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="profileFriendCount">0</span>
+            <span class="stat-label">Amigos</span>
+          </div>
+        </div>
+        <div id="profileActionButtons" class="profile-actions"></div>
+      </div>
+      <h3 class="profile-posts-title">Publicações</h3>
+      <div id="profilePostsContainer"></div>
+  </section>
+</main>
+
+<div id="story-creator-modal">
+  <div class="story-creator-content">
+    <h3 class="page-title">Criar um Story</h3>
+    <div class="story-preview">
+      <textarea id="storyCreatorText" placeholder="Comece a digitar..." maxlength="250"></textarea>
+    </div>
+    <div class="story-controls">
+      <div class="control-group">
+          <label for="storyBgColor">Fundo</label>
+          <input type="color" id="storyBgColor" value="#054EFF">
+      </div>
+      <div class="control-group">
+          <label for="storyTextColor">Texto</label>
+          <input type="color" id="storyTextColor" value="#FFFFFF">
+      </div>
+    </div>
+    <div class="story-creator-actions">
+      <button id="cancelStoryBtn" class="btn-cancel">Cancelar</button>
+      <button id="postStoryBtn" class="btn-post">Publicar Story</button>
+    </div>
+  </div>
+</div>
+
+<div id="story-viewer-modal">
+    <div class="story-viewer-container">
+        <div class="story-progress-bars"></div>
+        <div class="story-info">
+            <div class="story-user"></div>
+            <span class="story-timestamp"></span>
+        </div>
+        <button class="story-close-btn">&times;</button>
+        <button id="story-prev" class="story-nav-btn"><i class="fas fa-chevron-left"></i></button>
+        <button id="story-next" class="story-nav-btn"><i class="fas fa-chevron-right"></i></button>
+        <div class="story-content-area">
+            <span class="story-text"></span>
+        </div>
+        <div class="story-footer">
+            <div class="story-reaction-bar">
+                <button class="reaction-btn" data-emoji="❤️">❤️</button>
+                <button class="reaction-btn" data-emoji="😂">😂</button>
+                <button class="reaction-btn" data-emoji="😮">😮</button>
+                <button class="reaction-btn" data-emoji="😢">😢</button>
+                <button class="reaction-btn" data-emoji="👍">👍</button>
+            </div>
+            <div class="story-viewers">
+                <div class="viewers-count">
+                    <i class="fas fa-eye"></i> <span id="story-view-count">0</span>
+                </div>
+                <div class="viewers-list" id="story-viewers-list"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="liveSetupModal" class="modal-live">
+  <div class="modal-content-live">
+    <h3>Iniciar Transmissão ao Vivo</h3>
+    <div class="form-group">
+      <label for="liveTitle">Título da Live</label>
+      <input type="text" id="liveTitle" class="form-control-live" placeholder="Dê um título para sua live..." maxlength="100">
+    </div>
+    <div class="form-group">
+      <label for="liveDescription">Descrição (opcional)</label>
+      <textarea id="liveDescription" class="form-control-live" placeholder="Descreva sua live..." rows="3" maxlength="500"></textarea>
+    </div>
+    <div class="modal-actions-live">
+      <button id="cancelLiveBtn" class="btn-cancel-live">Cancelar</button>
+      <button id="confirmLiveBtn" class="btn-confirm-live">Iniciar Live</button>
+    </div>
+  </div>
+</div>
+
+<div id="livePlayerModal" class="modal-live-player">
+  <div class="live-player-container">
+    <div class="live-player-header">
+      <div class="live-streamer-info">
+        <div id="liveStreamerAvatar" class="live-streamer-avatar"></div>
+        <div class="live-streamer-details">
+          <div id="liveStreamerName" class="live-streamer-name"></div>
+          <div class="live-viewer-count">
+            <i class="fas fa-eye"></i> <span id="liveViewerCount">0</span> espectadores
+          </div>
+        </div>
+      </div>
+      <button id="closeLivePlayer" class="btn-close-live">&times;</button>
+    </div>
+    
+    <div class="live-video-container">
+      <video id="liveVideo" autoplay muted style="width: 100%; height: 100%; object-fit: cover;"></video>
+      <div id="liveVideoPlaceholder" class="live-video-placeholder">
+        <i class="fas fa-broadcast-tower"></i>
+        <p>Transmissão ao Vivo</p>
+      </div>
+    </div>
+    
+    <div class="live-player-controls">
+      <div class="live-actions-bar">
+        <button class="live-action-btn" id="liveLikeBtn">
+          <i class="far fa-heart"></i>
+          <span id="liveLikeCount">0</span>
+        </button>
+        <button class="live-action-btn" id="liveShareBtn">
+          <i class="fas fa-share"></i>
+          Partilhar
+        </button>
+      </div>
+    </div>
+    
+    <div class="live-chat-container">
+      <div class="live-chat-messages" id="liveChatMessages"></div>
+      <div class="live-chat-input">
+        <input type="text" id="liveChatInput" placeholder="Enviar mensagem no chat..." maxlength="500">
+        <button id="sendLiveChatMsg">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import { getDatabase, ref, push, onValue, update, get, remove, query, orderByChild, equalTo, limitToLast, onDisconnect, off, set, startAt } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+  import { getAuth, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBkS3OI-pDr30aqp8GHjeuWd1J2HUmdqcg",
+    authDomain: "shelio.firebaseapp.com",
+    databaseURL: "https://shelio-default-rtdb.firebaseio.com",
+    projectId: "shelio",
+    storageBucket: "shelio.firebasestorage.app",
+    messagingSenderId: "92498333116",
+    appId: "1:92498333116:web:a8a117e2b126caab93efb9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  const auth = getAuth(app);
+
+  const toastContainer = document.getElementById('toastContainer');
+  const btnHome = document.getElementById('btnHome');
+  const btnFriends = document.getElementById('btnFriends');
+  const btnChat = document.getElementById('btnChat');
+  const btnLive = document.getElementById('btnLive');
+  const btnNotifications = document.getElementById('btnNotifications');
+  const btnSettings = document.getElementById('btnSettings');
+  const friendsNotificationBadge = document.getElementById('friends-notification-badge');
+  const chatNotificationBadge = document.getElementById('chat-notification-badge');
+  const notificationsBadge = document.getElementById('notifications-badge');
+  const homeSection = document.getElementById('home-section');
+  const postsContainer = document.getElementById('postsContainer');
+  const postText = document.getElementById('postText');
+  const postBtn = document.getElementById('postBtn');
+  const chatSection = document.getElementById('chat-section');
+  const friendsListContainer = document.getElementById('friendsListContainer');
+  const chatPanel = chatSection.querySelector('.chat-panel');
+  const chatHeader = document.getElementById('chatHeader');
+  const closeChatBtn = document.getElementById('closeChatBtn');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatForm = document.getElementById('chatForm');
+  const inputMessage = document.getElementById('inputMessage');
+  const friendsSection = document.getElementById('friends-section');
+  const peoplePanel = document.getElementById('peoplePanel');
+  const requestsPanel = document.getElementById('requestsPanel');
+  const friendsPanel = document.getElementById('friendsPanel');
+  const tabPeople = document.getElementById('tabPeople');
+  const tabRequests = document.getElementById('tabRequests');
+  const tabFriends = document.getElementById('tabFriends');
+  const notificationsSection = document.getElementById('notifications-section');
+  const notificationList = document.getElementById('notificationList');
+  const settingsSection = document.getElementById('settings-section');
+  const settingsDisplayName = document.getElementById('settingsDisplayName');
+  const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+  const profileSection = document.getElementById('profile-section');
+  const profileDisplayName = document.getElementById('profileDisplayName');
+  const profileEmail = document.getElementById('profileEmail');
+  const profilePostCount = document.getElementById('profilePostCount');
+  const profileFriendCount = document.getElementById('profileFriendCount');
+  const profilePostsContainer = document.getElementById('profilePostsContainer');
+  const closeProfileBtn = document.getElementById('closeProfileBtn');
+  const storyCreatorModal = document.getElementById('story-creator-modal');
+  const storyViewerModal = document.getElementById('story-viewer-modal');
+  const cancelStoryBtn = document.getElementById('cancelStoryBtn');
+  const storyPostBtn = document.getElementById('postStoryBtn');
+  const storyCreatorText = document.getElementById('storyCreatorText');
+  const storyBgColor = document.getElementById('storyBgColor');
+  const storyTextColor = document.getElementById('storyTextColor');
+  const storyPreview = document.querySelector('.story-preview');
+  const addPhotoBtn = document.getElementById('addPhotoBtn');
+  const addVideoBtn = document.getElementById('addVideoBtn');
+  const mediaPreview = document.getElementById('mediaPreview');
+  const liveSection = document.getElementById('live-section');
+  const startLiveBtn = document.getElementById('startLiveBtn');
+  const liveSetupModal = document.getElementById('liveSetupModal');
+  const livePlayerModal = document.getElementById('livePlayerModal');
+  const cancelLiveBtn = document.getElementById('cancelLiveBtn');
+  const confirmLiveBtn = document.getElementById('confirmLiveBtn');
+  const liveTitle = document.getElementById('liveTitle');
+  const liveDescription = document.getElementById('liveDescription');
+  const closeLivePlayer = document.getElementById('closeLivePlayer');
+  const liveStreamsContainer = document.getElementById('liveStreamsContainer');
+  const activeLivesContainer = document.getElementById('activeLivesContainer');
+  const liveChatMessages = document.getElementById('liveChatMessages');
+  const liveChatInput = document.getElementById('liveChatInput');
+  const sendLiveChatMsg = document.getElementById('sendLiveChatMsg');
+  const liveLikeBtn = document.getElementById('liveLikeBtn');
+  const liveLikeCount = document.getElementById('liveLikeCount');
+  const liveShareBtn = document.getElementById('liveShareBtn');
+  const liveStreamerAvatar = document.getElementById('liveStreamerAvatar');
+  const liveStreamerName = document.getElementById('liveStreamerName');
+  const liveViewerCount = document.getElementById('liveViewerCount');
+  const liveVideo = document.getElementById('liveVideo');
+  const liveVideoPlaceholder = document.getElementById('liveVideoPlaceholder');
+
+  const mediaInput = document.createElement('input');
+  mediaInput.type = 'file';
+  mediaInput.style.display = 'none';
+
+  let currentUser = null;
+  let currentUserId = null;
+  let currentChatId = null;
+  let currentFriendUid = null;
+  let messageListenerUnsub = null;
+  let chatListeners = {};
+  let currentStoryIndex = 0;
+  let storyViewTimeout;
+  let postsListenerUnsubscribe = null;
+  let activeUserStories = [];
+  let allFetchedStories = {};
+  let friendsSystemListeners = {};
+  let allUsersCache = {};
+  let lastKnownDisplayName = '';
+  let currentMedia = null;
+  let currentLiveId = null;
+  let liveStreamListener = null;
+  let liveChatListener = null;
+  let liveLikesListener = null;
+  let liveViewersListener = null;
+  let userLiveStream = null;
+  let stream = null;
+  let mediaRecorder = null;
+  let recordedChunks = [];
+  let isStreaming = false;
+  let frameInterval = null;
+
+  const REACTIONS_CONFIG = {
+    '👍': { label: 'Gostei', colorClass: 'reacted-gostei' },
+    '❤️': { label: 'Amei', colorClass: 'reacted-amei' },
+    '😂': { label: 'Haha', colorClass: 'reacted-haha' },
+    '🔥': { label: 'Fogo', colorClass: 'reacted-fogo' },
+    '😠': { label: 'Grr', colorClass: 'reacted-grr' },
+    '😢': { label: 'Triste', colorClass: 'reacted-triste' },
+    '👎': { label: 'Não Gostei', colorClass: 'reacted-naogostei' }
+  };
+
+  function getDisplayName(user) { 
+    if (!user) return "Usuário"; 
+    if (user.displayName && user.displayName.trim() !== '') return user.displayName; 
+    if (user.email) return user.email.split('@')[0]; 
+    return "Usuário"; 
+  }
+  
+  function escapeHTML(text) { 
+    const div = document.createElement('div'); 
+    div.textContent = text; 
+    return div.innerHTML; 
+  }
+  
+  function formatDate(timestamp) { 
+    if(!timestamp) return ''; 
+    const d = new Date(timestamp); 
+    const now = new Date(); 
+    const diffSeconds = Math.round((now - d) / 1000); 
+    if (diffSeconds < 60) return 'agora'; 
+    if (diffSeconds < 3600) return `${Math.floor(diffSeconds / 60)}m`; 
+    if (diffSeconds < 86400) return `${Math.floor(diffSeconds / 3600)}h`; 
+    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }); 
+  }
+  
+  function formatTime(timestamp) { 
+    if(!timestamp) return ''; 
+    return new Date(timestamp).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit'}); 
+  }
+  
+  function createAvatarElement(userData, className = 'user-avatar') { 
+    const div = document.createElement('div'); 
+    div.className = className; 
+    
+    if (userData && userData.profilePhoto) {
+      const img = document.createElement('img');
+      img.src = userData.profilePhoto;
+      img.alt = `Avatar de ${userData.displayName || 'Usuário'}`;
+      div.appendChild(img);
+    } else {
+      const initials = (userData?.displayName || 'US').substring(0, 2).toUpperCase();
+      div.textContent = initials;
+      div.style.backgroundColor = 'var(--primary-color)';
+      div.style.color = 'white';
+      div.style.display = 'flex';
+      div.style.alignItems = 'center';
+      div.style.justifyContent = 'center';
+      div.style.fontWeight = '600';
+    }
+    
+    div.setAttribute('aria-label', `Avatar de ${userData?.displayName || 'Usuário'}`); 
+    return div; 
+  }
+  
+  function createEmptyMessage(text, withIcon = null) { 
+    const p = document.createElement('p'); 
+    p.className = 'empty-state';
+    if(withIcon) { 
+      p.innerHTML = `<i class="fas ${withIcon}"></i> ${text}`; 
+    } else { 
+      p.textContent = text; 
+    } 
+    return p; 
+  }
+  
+  function showToast(message, type = 'info') { 
+    const bgClassMap = { success: 'bg-success text-white', danger: 'bg-danger text-white', warning: 'bg-warning text-dark', info: 'bg-primary text-white' }; 
+    const bgClass = bgClassMap[type] || bgClassMap.info; 
+    const toastElem = document.createElement('div'); 
+    toastElem.className = `toast align-items-center ${bgClass} border-0`; 
+    toastElem.innerHTML = `<div class="d-flex"><div class="toast-body">${escapeHTML(message)}</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fechar"></button></div>`; 
+    toastContainer.appendChild(toastElem); 
+    const bsToast = new bootstrap.Toast(toastElem, { delay: 3500 }); 
+    bsToast.show(); 
+    toastElem.addEventListener('hidden.bs.toast', () => toastElem.remove()); 
+  }
+
+  function handleMediaSelection(type) {
+    mediaInput.accept = type === 'photo' ? 'image/*' : 'video/*';
+    mediaInput.onchange = (e) => processMediaFile(e.target.files[0], type);
+    mediaInput.click();
+  }
+
+  function processMediaFile(file, type) {
+    if (!file) return;
+    
+    if (file.size > 10 * 1024 * 1024) {
+      showToast('Arquivo muito grande. Máximo 10MB.', 'danger');
+      return;
+    }
+    
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      currentMedia = {
+        type: type,
+        data: e.target.result,
+        fileName: file.name
+      };
+      
+      showMediaPreview();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function showMediaPreview() {
+    if (!currentMedia) return;
+    
+    mediaPreview.innerHTML = '';
+    mediaPreview.style.display = 'block';
+    
+    let mediaElement;
+    if (currentMedia.type === 'photo') {
+      mediaElement = document.createElement('img');
+      mediaElement.src = currentMedia.data;
+    } else {
+      mediaElement = document.createElement('video');
+      mediaElement.src = currentMedia.data;
+      mediaElement.controls = true;
+    }
+    
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'remove-media';
+    removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+    removeBtn.onclick = removeMedia;
+    
+    mediaPreview.appendChild(mediaElement);
+    mediaPreview.appendChild(removeBtn);
+    
+    updatePostButtonState();
+  }
+
+  function removeMedia() {
+    currentMedia = null;
+    mediaPreview.style.display = 'none';
+    mediaPreview.innerHTML = '';
+    updatePostButtonState();
+  }
+
+  function updatePostButtonState() {
+    const hasText = postText.value.trim().length > 0;
+    const hasMedia = currentMedia !== null;
+    postBtn.disabled = !(hasText || hasMedia);
+  }
+
+  function switchView(view, data = {}) {
+    document.querySelectorAll('.nav-center button').forEach(btn => btn.classList.remove('active'));
+    [homeSection, chatSection, friendsSection, notificationsSection, liveSection, settingsSection, profileSection].forEach(s => s.style.display = 'none');
+    
+    if (chatPanel) chatPanel.style.display = 'none';
+    if (friendsListContainer) friendsListContainer.style.display = 'flex';
+
+    const viewMap = { 
+        home: { element: homeSection, button: btnHome }, 
+        chat: { element: chatSection, button: btnChat }, 
+        friends: { element: friendsSection, button: btnFriends }, 
+        notifications: { element: notificationsSection, button: btnNotifications },
+        live: { element: liveSection, button: btnLive },
+        settings: { element: settingsSection, button: btnSettings }, 
+        profile: { element: profileSection, button: null } 
+    };
+
+    if (viewMap[view]) {
+        viewMap[view].element.style.display = view === 'chat' ? 'flex' : 'block';
+        if (viewMap[view].button) viewMap[view].button.classList.add('active');
+    }
+
+    if (view === 'home') { loadStories(); loadPosts(postsContainer); } 
+    else if (view === 'chat') { loadFriendsForChat(); if(data.openWithUser) openPrivateChat(data.openWithUser, data.userName); } 
+    else if (view === 'friends') { } 
+    else if (view === 'notifications') { loadNotifications(); }
+    else if (view === 'live') { loadLiveStreams(); }
+    else if (view === 'settings') { loadUserSettings(); } 
+    else if (view === 'profile') { if (data.userId) loadUserProfile(data.userId); }
+  }
+  window.switchView = switchView;
+
+  async function createNotification(userId, type, text, link = '#') {
+    if (!userId || userId === currentUserId) return;
+    const notifRef = ref(db, `notifications/${userId}`);
+    await push(notifRef, {
+        type,
+        text,
+        link,
+        fromUid: currentUserId,
+        fromName: getDisplayName(currentUser),
+        createdAt: Date.now(),
+        read: false
+    });
+  }
+
+  function loadNotifications() {
+    const notificationsRef = query(ref(db, `notifications/${currentUserId}`), orderByChild('createdAt'), limitToLast(50));
+    onValue(notificationsRef, (snapshot) => {
+        notificationList.innerHTML = '';
+        if (!snapshot.exists()) {
+            notificationList.appendChild(createEmptyMessage('Nenhuma notificação ainda.', 'fa-bell-slash'));
+            return;
+        }
+        const updates = {};
+        let notificationsToRender = [];
+        snapshot.forEach(child => {
+            const notifData = { id: child.key, ...child.val() };
+            notificationsToRender.push(notifData);
+            if (notifData.read === false) {
+                updates[`/notifications/${currentUserId}/${notifData.id}/read`] = true;
+            }
+        });
+
+        if (Object.keys(updates).length > 0) {
+            update(ref(db), updates);
+        }
+        
+        notificationsToRender.sort((a,b) => b.createdAt - a.createdAt)
+                           .forEach(notif => notificationList.appendChild(createNotificationElement(notif)));
+
+    }, { onlyOnce: false });
+  }
+
+  function createNotificationElement(notif) {
+    const item = document.createElement('div');
+    item.className = 'notification-item';
+    if (!notif.read) item.classList.add('unread');
+
+    const iconMap = {
+        like: { class: 'like', icon: 'fa-thumbs-up' },
+        comment: { class: 'comment', icon: 'fa-comment' },
+        friend_accept: { class: 'friend', icon: 'fa-user-check' },
+        name_change: { class: 'user', icon: 'fa-id-card' }
+    };
+    const iconInfo = iconMap[notif.type] || { class: 'user', icon: 'fa-bell' };
+
+    const fromUserData = allUsersCache[notif.fromUid];
+    
+    item.innerHTML = `
+        <div class="notification-icon ${iconInfo.class}">
+            ${fromUserData && fromUserData.profilePhoto 
+                ? `<img src="${fromUserData.profilePhoto}" alt="${fromUserData.displayName}">`
+                : `<i class="fas ${iconInfo.icon}"></i>`
+            }
+        </div>
+        <div class="notification-content">
+            <div class="notification-text">${escapeHTML(notif.text)}</div>
+            <div class="notification-date">${formatDate(notif.createdAt)}</div>
+        </div>
+    `;
+    item.onclick = () => {
+        if (notif.link && notif.link !== '#') {
+            console.log("Navegar para:", notif.link);
+        }
+    };
+    return item;
+  }
+  
+  function checkUnreadNotifications() {
+      if (!currentUserId) return;
+      const unreadQuery = query(ref(db, `notifications/${currentUserId}`), orderByChild('read'), equalTo(false));
+      onValue(unreadQuery, s => {
+          const count = s.exists() ? Object.keys(s.val()).length : 0;
+          notificationsBadge.style.display = count > 0 ? 'block' : 'none';
+          notificationsBadge.textContent = count;
+      });
+  }
+
+  const storyViewerCloseBtn = storyViewerModal.querySelector('.story-close-btn');
+  const storyNextBtn = document.getElementById('story-next');
+  const storyPrevBtn = document.getElementById('story-prev');
+  
+  function openCreateStoryModal() { 
+    storyCreatorText.value = ''; 
+    storyBgColor.value = '#054EFF'; 
+    storyTextColor.value = '#FFFFFF'; 
+    storyPreview.style.backgroundColor = storyBgColor.value; 
+    storyCreatorText.style.color = storyTextColor.value; 
+    storyCreatorModal.style.display = 'flex'; 
+  }
+  
+  async function postStory() { 
+    const text = storyCreatorText.value.trim(); 
+    if (!text) return; 
+    storyPostBtn.disabled = true; 
+    const storyData = { 
+      uid: currentUserId, 
+      displayName: getDisplayName(currentUser), 
+      text, 
+      backgroundColor: storyBgColor.value, 
+      textColor: storyTextColor.value, 
+      createdAt: Date.now(), 
+      views: {}, 
+      reactions: {} 
+    }; 
+    try { 
+      await push(ref(db, 'stories'), storyData); 
+      showToast('Story publicado!', 'success'); 
+      storyCreatorModal.style.display = 'none'; 
+      loadStories(); 
+    } catch (error) { 
+      showToast('Erro ao publicar story: ' + error.message, 'danger'); 
+    } finally { 
+      storyPostBtn.disabled = false; 
+    } 
+  }
+  
+  async function loadStories() {
+      const storiesContainer = document.getElementById('stories-container');
+      if(!storiesContainer) return;
+      storiesContainer.innerHTML = '';
+      if (!currentUserId) return;
+
+      const addStoryDiv = document.createElement('div');
+      addStoryDiv.className = 'story-item';
+      addStoryDiv.innerHTML = `<div class="story-item-avatar-wrapper own-story"><div class="story-avatar add-story-avatar"><i class="fas fa-plus"></i></div></div><span class="story-item-username">Teu Story</span>`;
+      addStoryDiv.onclick = openCreateStoryModal;
+      storiesContainer.appendChild(addStoryDiv);
+
+      const friendsSnap = await get(ref(db, `friends/${currentUserId}`));
+      const friendUids = friendsSnap.exists() ? Object.keys(friendsSnap.val()) : [];
+      const uidsToFetch = [...new Set([currentUserId, ...friendUids])];
+      const usersSnap = await get(ref(db, 'users'));
+      const allUsers = usersSnap.val() || {};
+      const twentyFourHoursAgo = Date.now() - (24 * 60 * 60 * 1000);
+      const storiesQuery = query(ref(db, 'stories'), orderByChild('createdAt'), startAt(twentyFourHoursAgo));
+      const snapshot = await get(storiesQuery);
+      
+      document.querySelectorAll('.story-item[data-uid]').forEach(el => el.remove());
+      allFetchedStories = {};
+
+      if (snapshot.exists()) {
+          snapshot.forEach(child => {
+              const story = { id: child.key, ...child.val() };
+              if (uidsToFetch.includes(story.uid)) {
+                  if (!allFetchedStories[story.uid]) allFetchedStories[story.uid] = [];
+                  allFetchedStories[story.uid].push(story);
+              }
+          });
+      }
+
+      const unviewedStories = [], viewedStories = [];
+      uidsToFetch.forEach(uid => {
+          const userStories = allFetchedStories[uid];
+          if (userStories && userStories.length > 0) {
+              const userData = allUsers[uid];
+              if (!userData) return;
+              userStories.sort((a,b) => b.createdAt - a.createdAt);
+              const hasViewedAll = userStories.every(s => s.views && s.views[currentUserId]);
+              const storyItem = document.createElement('div');
+              storyItem.className = 'story-item';
+              storyItem.dataset.uid = uid;
+              storyItem.onclick = () => viewStoriesForUser(uid);
+              
+              const avatar = createAvatarElement(userData, 'story-avatar');
+              const wrapperClasses = `story-item-avatar-wrapper ${hasViewedAll ? 'viewed' : ''}`;
+              storyItem.innerHTML = `<div class="${wrapperClasses}">${avatar.outerHTML}</div><span class="story-item-username">${escapeHTML(userData.displayName)}</span>`;
+              
+              if (hasViewedAll) viewedStories.push(storyItem); else unviewedStories.push(storyItem);
+          }
+      });
+      storiesContainer.append(...unviewedStories, ...viewedStories);
+  }
+
+  function sendStoryReaction(storyId, emoji) { 
+    if (!currentUser || !storyId) return; 
+    const reactionRef = ref(db, `stories/${storyId}/reactions`); 
+    push(reactionRef, { uid: currentUserId, emoji, createdAt: Date.now() }); 
+    showToast(`Reação ${emoji} enviada!`, 'success'); 
+  }
+  
+  function viewStoriesForUser(authorUid) {
+      activeUserStories = (allFetchedStories[authorUid] || []).sort((a, b) => a.createdAt - b.createdAt);
+      if (activeUserStories.length === 0) return;
+      const firstUnviewedIndex = activeUserStories.findIndex(s => !s.views || !s.views[currentUserId]);
+      currentStoryIndex = firstUnviewedIndex !== -1 ? firstUnviewedIndex : 0;
+      storyViewerModal.style.display = 'flex';
+      displayCurrentStory();
+  }
+
+  function closeStoryViewer() { 
+    clearTimeout(storyViewTimeout); 
+    storyViewerModal.style.display = 'none'; 
+    const activeFill = document.querySelector('.progress-bar-fill.active'); 
+    if(activeFill) { 
+      activeFill.style.transition = 'none'; 
+      activeFill.style.width = '0%'; 
+    } 
+    loadStories(); 
+  }
+  
+  function changeStory(direction) {
+    clearTimeout(storyViewTimeout);
+    const activeFill = document.querySelector('.progress-bar-fill.active');
+    if(activeFill) { 
+      activeFill.style.transition = 'none'; 
+      activeFill.style.width = direction > 0 ? '100%' : '0%'; 
+      activeFill.classList.remove('active'); 
+    }
+    currentStoryIndex += direction;
+    if (currentStoryIndex >= 0 && currentStoryIndex < activeUserStories.length) displayCurrentStory();
+    else closeStoryViewer();
+  }
+  
+  async function displayCurrentStory() {
+      clearTimeout(storyViewTimeout);
+      if (currentStoryIndex < 0 || currentStoryIndex >= activeUserStories.length) { 
+        closeStoryViewer(); 
+        return; 
+      }
+      const story = activeUserStories[currentStoryIndex];
+      const isOwnStory = story.uid === currentUserId;
+      
+      storyViewerModal.querySelector('.story-viewer-container').style.backgroundColor = story.backgroundColor;
+      storyViewerModal.querySelector('.story-text').style.color = story.textColor;
+      storyViewerModal.querySelector('.story-text').textContent = story.text;
+      
+      const authorData = allUsersCache[story.uid];
+      const authorAvatar = createAvatarElement(authorData, 'story-avatar');
+      storyViewerModal.querySelector('.story-user').innerHTML = `
+        ${authorAvatar.outerHTML}
+        <span class="story-username">${escapeHTML(story.displayName)}</span>
+      `;
+      
+      storyViewerModal.querySelector('.story-timestamp').textContent = formatDate(story.createdAt);
+      storyViewerModal.querySelector('.story-reaction-bar').style.display = isOwnStory ? 'none' : 'flex';
+      storyPrevBtn.style.display = currentStoryIndex > 0 ? 'block' : 'none';
+      storyNextBtn.style.display = currentStoryIndex < activeUserStories.length - 1 ? 'block' : 'none';
+      
+      const progressBarsContainer = storyViewerModal.querySelector('.story-progress-bars');
+      progressBarsContainer.innerHTML = '';
+      activeUserStories.forEach((s, index) => {
+          const barItem = document.createElement('div'); 
+          barItem.className = 'progress-bar-item';
+          const fill = document.createElement('div'); 
+          fill.className = 'progress-bar-fill';
+          if (index < currentStoryIndex) fill.style.width = '100%';
+          if (index === currentStoryIndex) fill.classList.add('active');
+          barItem.appendChild(fill);
+          progressBarsContainer.appendChild(barItem);
+      });
+      
+      setTimeout(() => {
+          const activeFill = progressBarsContainer.querySelector('.progress-bar-fill.active');
+          if (activeFill) { 
+            activeFill.style.transition = 'width 7s linear'; 
+            activeFill.style.width = '100%'; 
+          }
+      }, 50);
+
+      const viewersSection = storyViewerModal.querySelector('.story-viewers');
+      viewersSection.style.visibility = isOwnStory ? 'visible' : 'hidden';
+      if (isOwnStory) {
+          const views = story.views || {};
+          storyViewerModal.querySelector('#story-view-count').textContent = Object.keys(views).length;
+      }
+
+      if (!isOwnStory && (!story.views || !story.views[currentUserId])) {
+          await set(ref(db, `stories/${story.id}/views/${currentUserId}`), Date.now());
+          story.views = { ...(story.views || {}), [currentUserId]: true };
+      }
+      
+      storyViewTimeout = setTimeout(() => changeStory(1), 7000);
+  }
+
+  function createPostElement(post) {
+    const { key, uid, displayName = "Usuário", text = "", createdAt, reactions = {}, comments, media, userData } = post;
+    const userReaction = currentUser ? reactions[currentUser.uid] : null;
+    const commentsCount = comments ? Object.keys(comments).length : 0;
+    const dateFormatted = createdAt ? formatDate(createdAt) : '';
+
+    const postDiv = document.createElement('article');
+    postDiv.classList.add('post-card');
+    postDiv.dataset.postId = key;
+
+    const postUserData = userData || allUsersCache[uid];
+    const avatar = createAvatarElement(postUserData, 'post-avatar');
+    
+    const reactionCounts = Object.values(reactions).reduce((acc, emoji) => {
+        acc[emoji] = (acc[emoji] || 0) + 1;
+        return acc;
+    }, {});
+
+    let reactionSummaryHTML = '';
+    const sortedReactions = Object.entries(reactionCounts).sort((a, b) => b[1] - a[1]);
+    if (sortedReactions.length > 0) {
+        const totalReactions = Object.values(reactionCounts).reduce((sum, count) => sum + count, 0);
+        const topEmojis = sortedReactions.slice(0, 3).map(e => `<span class="emoji-icon">${e[0]}</span>`).join('');
+        reactionSummaryHTML = `<div class="reaction-summary">${topEmojis}<span>${totalReactions}</span></div>`;
+    }
+    
+    const commentCountHTML = `<span>${commentsCount} comentários</span>`;
+
+    let mediaHTML = '';
+    if (media) {
+        if (media.type === 'photo') {
+            mediaHTML = `<div class="post-media"><img src="${media.data}" alt="Imagem da publicação"></div>`;
+        } else if (media.type === 'video') {
+            mediaHTML = `<div class="post-media"><video src="${media.data}" controls></video></div>`;
+        }
+    }
+
+    postDiv.innerHTML = `
+      <div class="post-header" style="cursor: pointer;" onclick="window.switchView('profile', { userId: '${uid}' })">
+        ${avatar.outerHTML}
+        <div class="post-user-info">
+          <span class="post-username">${escapeHTML(displayName)}</span>
+          <span class="post-date">${escapeHTML(dateFormatted)}</span>
+        </div>
+      </div>
+      ${text ? `<div class="post-body">${escapeHTML(text).replace(/\n/g, '<br>')}</div>` : ''}
+      ${mediaHTML}
+      <div class="post-feedback">${reactionSummaryHTML}${commentCountHTML}</div>
+      <div class="post-actions">
+        <div class="reaction-palette"></div>
+        <button class="btn-react"><i class="far fa-thumbs-up"></i> <span>Reagir</span></button>
+        <button class="btn-comment"><i class="far fa-comment-dots"></i> Comentar</button>
+      </div>
+      <section class="comments-section" style="display:none"></section>`;
+      
+    const reactBtn = postDiv.querySelector('.btn-react');
+    if (userReaction) {
+        const reactionConfig = REACTIONS_CONFIG[userReaction];
+        if(reactionConfig){
+            reactBtn.innerHTML = `<span>${userReaction}</span> ${reactionConfig.label}`;
+            reactBtn.className = `btn-react ${reactionConfig.colorClass}`;
+        }
+    }
+
+    const reactionPalette = postDiv.querySelector('.reaction-palette');
+    Object.keys(REACTIONS_CONFIG).forEach(emoji => {
+        const btn = document.createElement('span');
+        btn.className = 'emoji-btn';
+        btn.textContent = emoji;
+        btn.onclick = (e) => { 
+            e.stopPropagation();
+            updateReaction(key, uid, emoji);
+            reactionPalette.classList.remove('visible');
+        };
+        reactionPalette.appendChild(btn);
+    });
+
+    reactBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (userReaction) {
+            updateReaction(key, uid, userReaction);
+        } else {
+            reactionPalette.classList.toggle('visible');
+        }
+    };
+
+    postDiv.querySelector('.btn-comment').onclick = e => {
+        e.stopPropagation();
+        const commentsSection = postDiv.querySelector('.comments-section');
+        const isHidden = commentsSection.style.display === 'none';
+        commentsSection.style.display = isHidden ? 'block' : 'none';
+        if (isHidden) renderComments(key, uid, commentsSection);
+    };
+
+    document.addEventListener('click', () => reactionPalette.classList.remove('visible'), true);
+    return postDiv;
+  }
+  
+  function renderPost(post, container) {
+      if (!post || !post.key) return;
+      const postElement = createPostElement(post);
+      container.appendChild(postElement);
+  }
+
+  function loadPosts(container, forUserId = null) {
+    if (postsListenerUnsubscribe) postsListenerUnsubscribe();
+    let postsQuery;
+    if (forUserId) postsQuery = query(ref(db, 'posts'), orderByChild('uid'), equalTo(forUserId));
+    else postsQuery = query(ref(db, 'posts'), orderByChild('createdAt'), limitToLast(50));
+    
+    postsListenerUnsubscribe = onValue(postsQuery, (snapshot) => {
+      container.innerHTML = '';
+      if (!snapshot.exists()) { 
+        container.appendChild(createEmptyMessage(forUserId ? 'Este kota ainda não publicou nada.' : 'Nenhum post ainda. Seja o primeiro!', 'fa-comments')); 
+        return; 
+      }
+      
+      let postsToRender = [];
+      snapshot.forEach(childSnapshot => { 
+        const postData = { key: childSnapshot.key, ...childSnapshot.val() };
+        postData.userData = allUsersCache[postData.uid];
+        postsToRender.push(postData); 
+      });
+      
+      postsToRender.sort((a, b) => b.createdAt - a.createdAt);
+      postsToRender.forEach(postData => renderPost(postData, container));
+      
+    }, (error) => { 
+      console.error("Erro ao carregar os posts:", error); 
+      container.innerHTML = '<p>Ocorreu um erro ao carregar as publicações.</p>'; 
+    });
+  }
+
+  async function publishPost() {
+    const text = postText.value.trim();
+    if (!text && !currentMedia) return;
+    
+    postBtn.disabled = true;
+    
+    const postData = {
+      uid: currentUserId,
+      displayName: getDisplayName(currentUser),
+      text: text,
+      createdAt: Date.now(),
+      reactions: {},
+      comments: {}
+    };
+    
+    if (currentMedia) {
+      postData.media = currentMedia;
+    }
+    
+    try {
+      await push(ref(db, 'posts'), postData);
+      postText.value = '';
+      removeMedia();
+      postBtn.disabled = true;
+      postText.style.height = 'auto';
+      showToast('Publicação criada com sucesso!', 'success');
+    } catch (error) {
+      console.error("Erro ao publicar:", error);
+      showToast('Erro ao publicar. Tente novamente.', 'danger');
+      postBtn.disabled = false;
+    }
+  }
+
+  async function updateReaction(postId, authorId, newEmoji) {
+      if (!currentUser || !currentUser.uid) return;
+      
+      const reactorUid = currentUser.uid;
+      const reactionRef = ref(db, `posts/${postId}/reactions/${reactorUid}`);
+      
+      const reactionSnapshot = await get(reactionRef);
+      const isRemovingReaction = reactionSnapshot.exists() && reactionSnapshot.val() === newEmoji;
+
+      if (isRemovingReaction) {
+          await remove(reactionRef);
+      } else {
+          await set(reactionRef, newEmoji);
+          const notifText = `${getDisplayName(currentUser)} reagiu com ${newEmoji} à sua publicação.`;
+          createNotification(authorId, 'like', notifText, `/posts/${postId}`);
+      }
+  }
+
+  function renderComments(postId, authorId, container) {
+    const commentsRef = query(ref(db, `posts/${postId}/comments`), orderByChild('createdAt'));
+    onValue(commentsRef, snapshot => {
+        container.innerHTML = '';
+        if (snapshot.exists()) {
+            snapshot.forEach(snap => {
+                const c = snap.val();
+                const commentUserData = allUsersCache[c.uid];
+                const commentItem = document.createElement('div');
+                commentItem.className = 'comment-item';
+                commentItem.innerHTML = `
+                    ${createAvatarElement(commentUserData, 'comment-avatar').outerHTML}
+                    <div class="comment-content">
+                      <div class="comment-header">
+                        <span class="comment-user">${escapeHTML(c.displayName)}</span>
+                        <span class="comment-date">${formatDate(c.createdAt)}</span>
+                      </div>
+                      <div class="comment-text">${escapeHTML(c.text)}</div>
+                    </div>`;
+                container.prepend(commentItem); 
+            });
+        }
+        renderCommentBox(postId, authorId, container);
+    });
+  }
+  
+  function renderCommentBox(postId, authorId, container) {
+      const box = document.createElement('div');
+      box.className = 'comment-box';
+      box.innerHTML = `<textarea rows="1" placeholder="Escreva um comentário..."></textarea><button><i class="fas fa-paper-plane"></i></button>`;
+      
+      const textarea = box.querySelector('textarea');
+      const btn = box.querySelector('button');
+      
+      btn.onclick = () => {
+          const text = textarea.value.trim();
+          if (!text || !currentUser) return;
+          
+          const commentData = {
+              uid: currentUser.uid,
+              displayName: getDisplayName(currentUser),
+              text,
+              createdAt: Date.now()
+          };
+          
+          push(ref(db, `posts/${postId}/comments`), commentData).then(() => {
+              textarea.value = '';
+              const notifText = `${getDisplayName(currentUser)} comentou: "${text.substring(0, 30)}..."`;
+              createNotification(authorId, 'comment', notifText, `/posts/${postId}`);
+          }).catch(err => {
+              console.error("Erro ao comentar:", err);
+              showToast("Não foi possível enviar o comentário.", "danger");
+          });
+      };
+      container.appendChild(box);
+  }
+  
+  function activateTab(tabBtn) {
+    [tabPeople, tabRequests, tabFriends].forEach(btn => btn.classList.remove('active'));
+    tabBtn.classList.add('active');
+    peoplePanel.hidden = (tabBtn !== tabPeople);
+    requestsPanel.hidden = (tabBtn !== tabRequests);
+    friendsPanel.hidden = (tabBtn !== tabFriends);
+  }
+  
+  function setupFriendsSystemListeners() {
+      if (friendsSystemListeners) {
+          Object.values(friendsSystemListeners).forEach(unsub => {
+              if (unsub && typeof unsub === 'function') {
+                  try {
+                      off(unsub);
+                  } catch (e) {
+                      console.log("Erro ao remover listener:", e);
+                  }
+              }
+          });
+          friendsSystemListeners = {};
+      }
+      
+      const usersRef = ref(db, 'users');
+      friendsSystemListeners.users = onValue(usersRef, (usersSnap) => {
+          if (usersSnap.exists()) {
+              allUsersCache = usersSnap.val();
+              updateFriendshipData();
+          }
+      }, (error) => {
+          console.error("Erro ao carregar usuários:", error);
+      });
+  }
+
+  async function updateFriendshipData() {
+      if (!currentUserId || Object.keys(allUsersCache).length === 0) return;
+
+      const [friendsSnap, receivedSnap, sentSnap] = await Promise.all([
+          get(ref(db, `friends/${currentUserId}`)),
+          get(ref(db, `friendRequests/${currentUserId}`)),
+          get(ref(db, `friendRequestsSent/${currentUserId}`))
+      ]);
+
+      const friends = friendsSnap.val() || {};
+      const received = receivedSnap.val() || {};
+      const sent = sentSnap.val() || {};
+
+      const peopleToRequest = [], requestsReceivedList = [], friendsList = [];
+
+      for (const uid in allUsersCache) {
+          if (uid === currentUserId) continue;
+          const userData = { uid, ...allUsersCache[uid] };
+          
+          if (friends[uid]) {
+              friendsList.push({ ...userData, createdAt: friends[uid].createdAt });
+          } else if (received[uid]) {
+              requestsReceivedList.push({ ...userData, createdAt: received[uid].createdAt });
+          } else if (!sent[uid]) {
+              peopleToRequest.push(userData);
+          }
+      }
+
+      renderPeopleList(peopleToRequest);
+      renderRequestsList(requestsReceivedList.sort((a,b) => b.createdAt - a.createdAt));
+      renderFriendsList(friendsList.sort((a,b) => b.createdAt - a.createdAt));
+  }
+
+  function renderPeopleList(people) { 
+    peoplePanel.innerHTML = ''; 
+    if (people.length === 0) { 
+      peoplePanel.appendChild(createEmptyMessage('Ninguém para adicionar no momento.', 'fa-users')); 
+      return; 
+    } 
+    people.forEach(person => peoplePanel.appendChild(createUserCard(person, [{ text: 'Adicionar', icon: 'fa-user-plus', className: 'btn-send-request', onClick: () => sendFriendRequest(person.uid) }]))); 
+  }
+  
+  function renderRequestsList(requests) { 
+    requestsPanel.innerHTML = ''; 
+    if (requests.length === 0) { 
+      requestsPanel.appendChild(createEmptyMessage('Nenhum pedido de amizade recebido.', 'fa-inbox')); 
+      return; 
+    } 
+    requests.forEach(req => requestsPanel.appendChild(createUserCard(req, [{ text: '', icon: 'fa-check', className: 'btn-accept', onClick: () => acceptFriendRequest(req.uid, req.displayName) }, { text: '', icon: 'fa-times', className: 'btn-decline', onClick: () => declineFriendRequest(req.uid) }], `Pedido em ${new Date(req.createdAt).toLocaleDateString()}`))); 
+  }
+  
+  function renderFriendsList(friends) { 
+    friendsPanel.innerHTML = ''; 
+    if (friends.length === 0) { 
+      friendsPanel.appendChild(createEmptyMessage('Você ainda não tem amigos.', 'fa-user-slash')); 
+      return; 
+    } 
+    friends.forEach(friend => friendsPanel.appendChild(createUserCard(friend, [{ text: 'Amigos', icon: 'fa-user-check', className: 'btn-friend', disabled: true }], `Amigos desde ${new Date(friend.createdAt).toLocaleDateString()}`))); 
+  }
+  
+  function createUserCard(user, actions = [], subtext='') { 
+    const card = document.createElement('div'); 
+    card.className = 'user-card'; 
+    card.dataset.uid = user.uid; 
+    card.innerHTML = `
+      ${createAvatarElement(user, 'user-avatar').outerHTML}
+      <div class="user-info">
+        <div class="user-displayname">${escapeHTML(user.displayName)}</div>
+        ${subtext ? `<div class="user-subtext">${escapeHTML(subtext)}</div>` : ''}
+      </div>
+    `; 
+    
+    if (actions.length > 0) { 
+      const actionsDiv = document.createElement('div'); 
+      actionsDiv.className = 'user-actions'; 
+      actions.forEach(action => { 
+        const btn = document.createElement('button'); 
+        btn.className = `btn-action ${action.className || ''}`; 
+        btn.innerHTML = `<i class="fas ${action.icon}"></i> ${action.text}`; 
+        if(action.disabled) btn.disabled = true; 
+        btn.onclick = (e) => { 
+          e.stopPropagation(); 
+          action.onClick(user.uid, user.displayName); 
+        }; 
+        actionsDiv.appendChild(btn); 
+      }); 
+      card.appendChild(actionsDiv); 
+    } 
+    return card; 
+  }
+  
+  async function sendFriendRequest(toUid) {
+      const now = Date.now();
+      const updates = {};
+      updates[`friendRequests/${toUid}/${currentUserId}`] = { createdAt: now, fromName: getDisplayName(currentUser) };
+      updates[`friendRequestsSent/${currentUserId}/${toUid}`] = { createdAt: now };
+      await update(ref(db), updates);
+      showToast('Pedido enviado!', 'success');
+  }
+
+  async function acceptFriendRequest(fromUid, fromName) {
+      const now = Date.now();
+      const updates = {};
+      updates[`friendRequests/${currentUserId}/${fromUid}`] = null;
+      updates[`friendRequestsSent/${fromUid}/${currentUserId}`] = null;
+      updates[`friends/${currentUserId}/${fromUid}`] = { createdAt: now };
+      updates[`friends/${fromUid}/${currentUserId}`] = { createdAt: now };
+      await update(ref(db), updates);
+      showToast(`Agora você e ${fromName} são amigos!`, 'success');
+      
+      const notifText = `${getDisplayName(currentUser)} aceitou seu pedido de amizade.`;
+      createNotification(fromUid, 'friend_accept', notifText, `/profile/${currentUserId}`);
+  }
+
+  async function declineFriendRequest(fromUid) {
+      const updates = {};
+      updates[`friendRequests/${currentUserId}/${fromUid}`] = null;
+      updates[`friendRequestsSent/${fromUid}/${currentUserId}`] = null;
+      await update(ref(db), updates);
+      showToast('Pedido recusado.', 'info');
+  }
+
+  function createChatId(uid1, uid2) { return uid1 < uid2 ? `${uid1}_${uid2}` : `${uid2}_${uid1}`; }
+  
+  async function loadFriendsForChat() { 
+      friendsListContainer.innerHTML = '<h3>Conversas</h3>'; 
+      if (!currentUserId) return; 
+      
+      if (chatListeners) {
+          Object.values(chatListeners).forEach(listeners => {
+              if (listeners && listeners.lastMsgUnsub && typeof listeners.lastMsgUnsub === 'function') {
+                  try {
+                      off(listeners.lastMsgUnsub);
+                  } catch (e) {
+                      console.log("Erro ao remover listener:", e);
+                  }
+              }
+              if (listeners && listeners.onlineStatusUnsub && typeof listeners.onlineStatusUnsub === 'function') {
+                  try {
+                      off(listeners.onlineStatusUnsub);
+                  } catch (e) {
+                      console.log("Erro ao remover listener online:", e);
+                  }
+              }
+          });
+          chatListeners = {};
+      }
+
+      const friendsSnap = await get(ref(db, `friends/${currentUserId}`)); 
+      if (!friendsSnap.exists()) { 
+          friendsListContainer.appendChild(createEmptyMessage('Adicione amigos para conversar.', 'fa-comments')); 
+          return; 
+      } 
+      
+      const friendsData = friendsSnap.val();
+      const friendUids = Object.keys(friendsData);
+      
+      for (const friendUid of friendUids) {
+          const friendData = allUsersCache[friendUid]; 
+          if (!friendData) continue; 
+          
+          const avatarDiv = createAvatarElement(friendData, 'avatar');
+          avatarDiv.innerHTML += '<div class="online-status"></div>';
+
+          const item = document.createElement('div'); 
+          item.className = 'chat-item'; 
+          item.dataset.uid = friendUid; 
+          item.innerHTML = `
+              ${avatarDiv.outerHTML}
+              <div class="details">
+                  <div class="name">${escapeHTML(friendData.displayName)}</div>
+                  <div class="last-message">Carregando...</div>
+              </div>
+          `; 
+          
+          item.onclick = () => openPrivateChat(friendUid, friendData.displayName); 
+          friendsListContainer.appendChild(item); 
+          
+          const chatId = createChatId(currentUserId, friendUid); 
+          
+          const lastMsgQuery = query(ref(db, `privateChats/${chatId}/messages`), limitToLast(1));
+          const lastMsgUnsub = onValue(lastMsgQuery, s => { 
+              if (s.exists()) {
+                  const messages = s.val();
+                  const lastMsgKey = Object.keys(messages)[0];
+                  const lastMsg = messages[lastMsgKey];
+                  if (lastMsg) {
+                      const prefix = lastMsg.senderId === currentUserId ? "Tu: " : "";
+                      const messageText = lastMsg.text.length > 30 ? lastMsg.text.substring(0, 30) + '...' : lastMsg.text;
+                      item.querySelector('.last-message').textContent = prefix + messageText;
+                  }
+              } else {
+                  item.querySelector('.last-message').textContent = "Nenhuma mensagem";
+              }
+          }, (error) => {
+              console.error("Erro ao carregar última mensagem:", error);
+          });
+          
+          const onlineStatusUnsub = onValue(ref(db, `users/${friendUid}/online`), (snap) => {
+              const onlineStatusDiv = item.querySelector('.online-status');
+              if (onlineStatusDiv) {
+                  onlineStatusDiv.classList.toggle('online', snap.val() === true);
+              }
+          }, (error) => {
+              console.error("Erro ao carregar status online:", error);
+          });
+          
+          chatListeners[friendUid] = { 
+              lastMsgUnsub: lastMsgUnsub,
+              onlineStatusUnsub: onlineStatusUnsub
+          };
+      } 
+  }
+
+  async function openPrivateChat(friendUid, friendName) { 
+      currentChatId = createChatId(currentUserId, friendUid); 
+      currentFriendUid = friendUid; 
+      friendsListContainer.style.display = 'none'; 
+      chatPanel.style.display = 'flex';
+      
+      const friendData = allUsersCache[friendUid];
+      const partnerAvatar = createAvatarElement(friendData, 'avatar');
+      chatHeader.innerHTML = `
+        <button id="closeChatBtn"><i class="fas fa-arrow-left"></i></button> 
+        <span id="chat-partner-info">
+          ${partnerAvatar.outerHTML} 
+          <span>${escapeHTML(friendName)}</span>
+        </span>
+      `;
+      chatHeader.querySelector('#closeChatBtn').onclick = closeChat;
+      loadMessagesRealtime(currentChatId, friendUid); 
+      remove(ref(db, `unreadMessages/${currentUserId}/${currentChatId}`));
+  }
+
+  function closeChat() { 
+      friendsListContainer.style.display = 'flex'; 
+      chatPanel.style.display = 'none'; 
+      if (messageListenerUnsub && typeof messageListenerUnsub === 'function') {
+          try {
+              off(messageListenerUnsub);
+          } catch (e) {
+              console.log("Erro ao remover listener de mensagens:", e);
+          }
+      } 
+      currentChatId = null; 
+      currentFriendUid = null; 
+  }
+
+  function loadMessagesRealtime(chatId, friendUid) { 
+      if (messageListenerUnsub && typeof messageListenerUnsub === 'function') {
+          try {
+              off(messageListenerUnsub);
+          } catch (e) {
+              console.log("Erro ao remover listener de mensagens:", e);
+          }
+      }
+      
+      const messagesQuery = query(ref(db, `privateChats/${chatId}/messages`), orderByChild('createdAt'));
+      messageListenerUnsub = onValue(messagesQuery, async snapshot => { 
+          chatMessages.innerHTML = ''; 
+          if (!snapshot.exists()) { 
+              chatMessages.appendChild(createEmptyMessage('Seja o primeiro a enviar uma mensagem.', 'fa-comments')); 
+              return; 
+          } 
+          
+          const updates = {}; 
+          const messages = [];
+          
+          snapshot.forEach(s => { 
+              const msg = s.val(); 
+              const msgKey = s.key;
+              messages.push({ key: msgKey, ...msg });
+              
+              if (msg.senderId !== currentUserId && (!msg.readBy || !msg.readBy[currentUserId])) {
+                  updates[`privateChats/${chatId}/messages/${msgKey}/readBy/${currentUserId}`] = Date.now();
+              }
+          }); 
+          
+          messages.sort((a, b) => a.createdAt - b.createdAt);
+          
+          messages.forEach(msg => {
+              const div = createMessageElement(msg, friendUid);
+              chatMessages.appendChild(div);
+          });
+          
+          if (Object.keys(updates).length > 0) {
+              try {
+                  await update(ref(db), updates);
+              } catch (error) {
+                  console.error("Erro ao atualizar status de leitura:", error);
+              }
+          } 
+          
+          chatMessages.scrollTop = chatMessages.scrollHeight; 
+      }, (error) => {
+          console.error("Erro ao carregar mensagens:", error);
+          showToast("Erro ao carregar mensagens", "danger");
+      }); 
+  }
+
+  function createMessageElement(msg, friendUid) {
+      const div = document.createElement('div');
+      const isOwn = msg.senderId === currentUserId;
+      div.className = `message ${isOwn ? 'own' : 'other'}`;
+      let statusIcon = '';
+      if (isOwn) {
+          const isRead = msg.readBy && Object.keys(msg.readBy).length > 1;
+          statusIcon = isRead ? '<i class="fas fa-check-double read"></i>' : '<i class="fas fa-check"></i>';
+      }
+      div.innerHTML = `<div>${escapeHTML(msg.text)}</div><div class="message-footer"><span class="timestamp">${formatTime(msg.createdAt)}</span>${isOwn ? `<span class="message-status">${statusIcon}</span>` : ''}</div>`;
+      return div;
+  }
+
+  async function sendMessage(text) { 
+      const trimmed = text.trim(); 
+      if (!trimmed || !currentChatId) return; 
+      inputMessage.value = ''; 
+      const messageData = { 
+          senderId: currentUserId, 
+          text: trimmed, 
+          createdAt: Date.now(),
+          readBy: { [currentUserId]: Date.now() }
+      };
+      await push(ref(db, `privateChats/${currentChatId}/messages`), messageData);
+      await set(ref(db, `unreadMessages/${currentFriendUid}/${currentChatId}`), true);
+  }
+
+  function checkUnreadMessages() { 
+      if (!currentUserId) return;
+      onValue(ref(db, `unreadMessages/${currentUserId}`), s => { 
+          const count = s.exists() ? Object.keys(s.val()).length : 0; 
+          chatNotificationBadge.style.display = count > 0 ? 'block' : 'none'; 
+          chatNotificationBadge.textContent = count; 
+      }); 
+  }  
+  
+  function checkFriendRequests() { 
+      if (!currentUserId) return;
+      onValue(ref(db, `friendRequests/${currentUserId}`), s => { 
+          const count = s.exists() ? Object.keys(s.val()).length : 0; 
+          friendsNotificationBadge.style.display = count > 0 ? 'block' : 'none'; 
+          friendsNotificationBadge.textContent = count; 
+      }); 
+  }
+  
+  function loadUserSettings() { 
+    if (currentUser) { 
+      settingsDisplayName.value = currentUser.displayName || ''; 
+      lastKnownDisplayName = currentUser.displayName || ''; 
+    } 
+  }
+  
+  async function loadUserProfile(userId) {
+    const userSnap = await get(ref(db, `users/${userId}`));
+    if (!userSnap.exists()) { 
+      showToast('Usuário não encontrado.', 'danger'); 
+      return; 
+    }
+    const userData = userSnap.val();
+    
+    const profileAvatarEl = document.getElementById('profileAvatar');
+    if (profileAvatarEl) {
+      const newAvatar = createAvatarElement(userData, 'profile-page-avatar');
+      newAvatar.id = 'profileAvatar';
+      profileAvatarEl.replaceWith(newAvatar);
+    }
+    
+    profileDisplayName.textContent = userData.displayName;
+    profileEmail.textContent = userData.email;
+    
+    const postsSnap = await get(query(ref(db, 'posts'), orderByChild('uid'), equalTo(userId)));
+    profilePostCount.textContent = postsSnap.size;
+    
+    const friendsSnap = await get(ref(db, `friends/${userId}`));
+    profileFriendCount.textContent = friendsSnap.exists() ? Object.keys(friendsSnap.val()).length : 0;
+    
+    loadPosts(profilePostsContainer, userId);
+  }
+  
+  async function saveUserSettings() {
+      const newDisplayName = settingsDisplayName.value.trim();
+      if (!newDisplayName || !currentUser) return;
+      
+      const oldDisplayName = lastKnownDisplayName; 
+      
+      if (newDisplayName === oldDisplayName) {
+          showToast('Nenhuma alteração para salvar.', 'info');
+          return;
+      }
+
+      await updateProfile(auth.currentUser, { displayName: newDisplayName });
+      await update(ref(db, `users/${currentUserId}`), { displayName: newDisplayName });
+      
+      const friendsSnap = await get(ref(db, `friends/${currentUserId}`));
+      if (friendsSnap.exists()) {
+          const friendUids = Object.keys(friendsSnap.val());
+          const notifText = `${oldDisplayName} agora é conhecido como ${newDisplayName}.`;
+          
+          friendUids.forEach(friendUid => {
+              createNotification(friendUid, 'name_change', notifText, `/profile/${currentUserId}`);
+          });
+      }
+      
+      showToast('Perfil atualizado com sucesso!', 'success');
+      lastKnownDisplayName = newDisplayName;
+  }
+  
+  function autoResizeTextarea(event) {
+      const textarea = event.target;
+      textarea.style.height = 'auto';
+      textarea.style.height = (textarea.scrollHeight) + 'px';
+      updatePostButtonState();
+  }
+
+  // ========== SISTEMA DE LIVE CORRIGIDO ==========
+
+  async function startCamera() {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ 
+        video: { width: 1280, height: 720 }, 
+        audio: true 
+      });
+      liveVideo.srcObject = stream;
+      liveVideo.style.display = 'block';
+      liveVideoPlaceholder.style.display = 'none';
+      isStreaming = true;
+      return true;
+    } catch (error) {
+      console.error('Erro ao acessar câmera:', error);
+      showToast('Não foi possível acessar a câmera', 'danger');
+      return false;
+    }
+  }
+
+  function captureFrame() {
+    if (!isStreaming) return null;
+    
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    canvas.width = liveVideo.videoWidth;
+    canvas.height = liveVideo.videoHeight;
+    context.drawImage(liveVideo, 0, 0, canvas.width, canvas.height);
+    
+    return canvas.toDataURL('image/jpeg', 0.7);
+  }
+
+  async function startLiveStreaming() {
+    const title = liveTitle.value.trim();
+    const description = liveDescription.value.trim();
+    
+    if (!title) {
+      showToast('Digite um título para a live', 'danger');
+      return;
+    }
+    
+    if (!await startCamera()) {
+      return;
+    }
+    
+    confirmLiveBtn.disabled = true;
+    
+    const liveData = {
+      streamerId: currentUserId,
+      streamerName: getDisplayName(currentUser),
+      title: title,
+      description: description,
+      createdAt: Date.now(),
+      isActive: true,
+      viewers: {},
+      likes: {},
+      likeCount: 0,
+      viewerCount: 0,
+      chatMessages: {},
+      lastFrame: null,
+      frameUpdatedAt: Date.now()
+    };
+    
+    try {
+      const liveRef = await push(ref(db, 'liveStreams'), liveData);
+      currentLiveId = liveRef.key;
+      userLiveStream = { id: currentLiveId, ...liveData };
+      
+      // Iniciar captura de frames
+      frameInterval = setInterval(async () => {
+        if (isStreaming && currentLiveId) {
+          const frameData = captureFrame();
+          if (frameData) {
+            await update(ref(db, `liveStreams/${currentLiveId}`), {
+              lastFrame: frameData,
+              frameUpdatedAt: Date.now()
+            });
+          }
+        }
+      }, 1000); // Atualiza a cada 1 segundo
+      
+      showToast('Live iniciada com sucesso!', 'success');
+      closeLiveSetupModal();
+      openLivePlayerModal(currentLiveId, true);
+      loadLiveStreams();
+    } catch (error) {
+      showToast('Erro ao iniciar live: ' + error.message, 'danger');
+    } finally {
+      confirmLiveBtn.disabled = false;
+    }
+  }
+
+  function stopCamera() {
+    if (stream) {
+      stream.getTracks().forEach(track => track.stop());
+      stream = null;
+    }
+    if (frameInterval) {
+      clearInterval(frameInterval);
+      frameInterval = null;
+    }
+    isStreaming = false;
+    liveVideo.style.display = 'none';
+    liveVideoPlaceholder.style.display = 'block';
+  }
+
+  function initializeLive() {
+    btnLive.onclick = () => switchView('live');
+    startLiveBtn.onclick = openLiveSetupModal;
+    cancelLiveBtn.onclick = closeLiveSetupModal;
+    confirmLiveBtn.onclick = startLiveStreaming;
+    closeLivePlayer.onclick = closeLivePlayerModal;
+    sendLiveChatMsg.onclick = sendLiveChatMessage;
+    liveChatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendLiveChatMessage();
+    });
+    liveLikeBtn.onclick = likeLiveStream;
+    liveShareBtn.onclick = shareLiveStream;
+    
+    loadLiveStreams();
+  }
+
+  function openLiveSetupModal() {
+    liveTitle.value = '';
+    liveDescription.value = '';
+    liveSetupModal.style.display = 'flex';
+  }
+
+  function closeLiveSetupModal() {
+    liveSetupModal.style.display = 'none';
+  }
+
+  function openLivePlayerModal(liveId, isStreamer = false) {
+    currentLiveId = liveId;
+    livePlayerModal.style.display = 'flex';
+    
+    if (isStreamer) {
+      document.querySelector('.live-player-container').style.flexDirection = 'row';
+      document.querySelector('.live-chat-container').style.display = 'flex';
+    } else {
+      joinLiveStream(liveId);
+    }
+    
+    loadLiveStreamData(liveId);
+    setupLiveChat(liveId);
+    setupLiveLikes(liveId);
+    setupLiveViewers(liveId);
+  }
+
+  function closeLivePlayerModal() {
+    if (currentLiveId && userLiveStream) {
+      endLiveStream();
+    } else if (currentLiveId) {
+      leaveLiveStream();
+    }
+    
+    stopCamera();
+    livePlayerModal.style.display = 'none';
+    currentLiveId = null;
+    
+    if (liveStreamListener) off(liveStreamListener);
+    if (liveChatListener) off(liveChatListener);
+    if (liveLikesListener) off(liveLikesListener);
+    if (liveViewersListener) off(liveViewersListener);
+  }
+
+  function loadLiveStreamData(liveId) {
+    const liveRef = ref(db, `liveStreams/${liveId}`);
+    liveStreamListener = onValue(liveRef, (snapshot) => {
+      if (!snapshot.exists()) {
+        showToast('Esta live não existe mais', 'info');
+        closeLivePlayerModal();
+        return;
+      }
+      
+      const liveData = snapshot.val();
+      
+      const streamerAvatar = createAvatarElement(
+        allUsersCache[liveData.streamerId] || { displayName: liveData.streamerName },
+        'live-streamer-avatar'
+      );
+      liveStreamerAvatar.innerHTML = streamerAvatar.innerHTML;
+      liveStreamerName.textContent = liveData.streamerName;
+      
+      liveViewerCount.textContent = liveData.viewerCount || 0;
+      liveLikeCount.textContent = liveData.likeCount || 0;
+      
+      const userLiked = liveData.likes && liveData.likes[currentUserId];
+      liveLikeBtn.querySelector('i').className = userLiked ? 'fas fa-heart' : 'far fa-heart';
+      liveLikeBtn.style.color = userLiked ? '#FF0000' : '#ccc';
+      
+      // Atualizar frame para espectadores
+      if (!userLiveStream && liveData.lastFrame) {
+        liveVideo.src = liveData.lastFrame;
+        liveVideo.style.display = 'block';
+        liveVideoPlaceholder.style.display = 'none';
+      }
+      
+      if (!liveData.isActive) {
+        showToast('A live foi encerrada', 'info');
+        closeLivePlayerModal();
+      }
+    });
+  }
+
+  function setupLiveChat(liveId) {
+    const chatRef = query(ref(db, `liveStreams/${liveId}/chatMessages`), orderByChild('createdAt'), limitToLast(50));
+    liveChatListener = onValue(chatRef, (snapshot) => {
+      liveChatMessages.innerHTML = '';
+      
+      if (!snapshot.exists()) {
+        const emptyMsg = document.createElement('div');
+        emptyMsg.className = 'live-chat-message';
+        emptyMsg.textContent = 'Nenhuma mensagem ainda. Seja o primeiro a comentar!';
+        liveChatMessages.appendChild(emptyMsg);
+        return;
+      }
+      
+      const messages = [];
+      snapshot.forEach(child => {
+        messages.push({ id: child.key, ...child.val() });
+      });
+      
+      messages.sort((a, b) => a.createdAt - b.createdAt);
+      
+      messages.forEach(msg => {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'live-chat-message';
+        messageDiv.innerHTML = `<span class="user">${escapeHTML(msg.userName)}:</span> ${escapeHTML(msg.text)}`;
+        liveChatMessages.appendChild(messageDiv);
+      });
+      
+      liveChatMessages.scrollTop = liveChatMessages.scrollHeight;
+    });
+  }
+
+  function setupLiveLikes(liveId) {
+    const likesRef = ref(db, `liveStreams/${liveId}/likes`);
+    liveLikesListener = onValue(likesRef, (snapshot) => {
+      const likeCount = snapshot.exists() ? Object.keys(snapshot.val()).length : 0;
+      update(ref(db, `liveStreams/${liveId}/likeCount`), likeCount);
+    });
+  }
+
+  function setupLiveViewers(liveId) {
+    const viewersRef = ref(db, `liveStreams/${liveId}/viewers`);
+    
+    set(ref(db, `liveStreams/${liveId}/viewers/${currentUserId}`), {
+      joinedAt: Date.now(),
+      userName: getDisplayName(currentUser)
+    });
+    
+    liveViewersListener = onValue(viewersRef, (snapshot) => {
+      const viewerCount = snapshot.exists() ? Object.keys(snapshot.val()).length : 0;
+      update(ref(db, `liveStreams/${liveId}/viewerCount`), viewerCount);
+      
+      onDisconnect(ref(db, `liveStreams/${liveId}/viewers/${currentUserId}`)).remove();
+    });
+  }
+
+  async function sendLiveChatMessage() {
+    const text = liveChatInput.value.trim();
+    if (!text || !currentLiveId) return;
+    
+    const messageData = {
+      userId: currentUserId,
+      userName: getDisplayName(currentUser),
+      text: text,
+      createdAt: Date.now()
+    };
+    
+    try {
+      await push(ref(db, `liveStreams/${currentLiveId}/chatMessages`), messageData);
+      liveChatInput.value = '';
+    } catch (error) {
+      showToast('Erro ao enviar mensagem', 'danger');
+    }
+  }
+
+  async function likeLiveStream() {
+    if (!currentLiveId) return;
+    
+    const likeRef = ref(db, `liveStreams/${currentLiveId}/likes/${currentUserId}`);
+    const likeSnapshot = await get(likeRef);
+    
+    if (likeSnapshot.exists()) {
+      await remove(likeRef);
+      showToast('Like removido', 'info');
+    } else {
+      await set(likeRef, {
+        likedAt: Date.now(),
+        userName: getDisplayName(currentUser)
+      });
+      showToast('Live curtida!', 'success');
+    }
+  }
+
+  async function shareLiveStream() {
+    if (!currentLiveId) return;
+    
+    const liveUrl = `${window.location.origin}${window.location.pathname}?live=${currentLiveId}`;
+    
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Assista esta live!',
+          text: 'Venha assistir esta transmissão ao vivo',
+          url: liveUrl
+        });
+      } catch (error) {
+        fallbackShare(liveUrl);
+      }
+    } else {
+      fallbackShare(liveUrl);
+    }
+  }
+
+  function fallbackShare(url) {
+    navigator.clipboard.writeText(url).then(() => {
+      showToast('Link copiado para a área de transferência!', 'success');
+    }).catch(() => {
+      prompt('Copie o link para compartilhar:', url);
+    });
+  }
+
+  async function joinLiveStream(liveId) {
+    currentLiveId = liveId;
+    setupLiveViewers(liveId);
+  }
+
+  function leaveLiveStream() {
+    if (currentLiveId) {
+      remove(ref(db, `liveStreams/${currentLiveId}/viewers/${currentUserId}`));
+    }
+  }
+
+  async function endLiveStream() {
+    if (!currentLiveId) return;
+    
+    try {
+      await update(ref(db, `liveStreams/${currentLiveId}`), {
+        isActive: false,
+        endedAt: Date.now()
+      });
+      
+      showToast('Live encerrada', 'success');
+      userLiveStream = null;
+      stopCamera();
+      closeLivePlayerModal();
+      loadLiveStreams();
+    } catch (error) {
+      showToast('Erro ao encerrar live', 'danger');
+    }
+  }
+
+  function loadLiveStreams() {
+    const liveStreamsRef = query(ref(db, 'liveStreams'), orderByChild('isActive'), equalTo(true));
+    onValue(liveStreamsRef, (snapshot) => {
+      liveStreamsContainer.innerHTML = '';
+      activeLivesContainer.innerHTML = '';
+      
+      if (!snapshot.exists()) {
+        liveStreamsContainer.appendChild(createEmptyMessage('Nenhuma transmissão ao vivo no momento.', 'fa-broadcast-tower'));
+        return;
+      }
+      
+      const userLiveStreams = [];
+      const otherLiveStreams = [];
+      
+      snapshot.forEach(child => {
+        const liveData = { id: child.key, ...child.val() };
+        
+        if (liveData.streamerId === currentUserId) {
+          userLiveStreams.push(liveData);
+        } else {
+          otherLiveStreams.push(liveData);
+        }
+      });
+      
+      userLiveStreams.forEach(live => {
+        activeLivesContainer.appendChild(createLiveItem(live, true));
+      });
+      
+      otherLiveStreams.forEach(live => {
+        liveStreamsContainer.appendChild(createLiveItem(live, false));
+      });
+      
+      if (otherLiveStreams.length === 0) {
+        liveStreamsContainer.appendChild(createEmptyMessage('Nenhuma outra transmissão ao vivo.', 'fa-broadcast-tower'));
+      }
+    });
+  }
+
+  function createLiveItem(liveData, isOwnLive) {
+    const liveItem = document.createElement('div');
+    liveItem.className = `live-item ${isOwnLive ? 'live-item-active' : ''}`;
+    liveItem.dataset.liveId = liveData.id;
+    
+    const streamerData = allUsersCache[liveData.streamerId] || { displayName: liveData.streamerName };
+    const avatar = createAvatarElement(streamerData, 'live-streamer-avatar-small');
+    
+    liveItem.innerHTML = `
+      ${avatar.outerHTML}
+      <div class="live-item-info">
+        <div class="live-item-title">${escapeHTML(liveData.title)}</div>
+        <div class="live-item-streamer">${escapeHTML(liveData.streamerName)}</div>
+        <div class="live-item-stats">
+          <span><i class="fas fa-eye"></i> ${liveData.viewerCount || 0}</span>
+          <span><i class="fas fa-heart"></i> ${liveData.likeCount || 0}</span>
+        </div>
+      </div>
+      <div class="live-badge">AO VIVO</div>
+    `;
+    
+    liveItem.onclick = () => {
+      if (isOwnLive) {
+        openLivePlayerModal(liveData.id, true);
+      } else {
+        openLivePlayerModal(liveData.id, false);
+      }
+    };
+    
+    return liveItem;
+  }
+
+  function initialize() {
+    btnHome.onclick = () => switchView('home');
+    btnFriends.onclick = () => switchView('friends');
+    btnChat.onclick = () => switchView('chat');
+    btnNotifications.onclick = () => switchView('notifications');
+    btnSettings.onclick = () => switchView('settings');
+
+    postText.addEventListener('input', autoResizeTextarea);
+    postText.addEventListener('input', updatePostButtonState);
+    postBtn.addEventListener('click', publishPost);
+    
+    addPhotoBtn.addEventListener('click', () => handleMediaSelection('photo'));
+    addVideoBtn.addEventListener('click', () => handleMediaSelection('video'));
+    
+    cancelStoryBtn.onclick = () => storyCreatorModal.style.display = 'none';
+    storyPostBtn.onclick = postStory;
+    storyViewerCloseBtn.onclick = closeStoryViewer;
+    storyNextBtn.onclick = () => changeStory(1);
+    storyPrevBtn.onclick = () => changeStory(-1);
+    storyBgColor.addEventListener('input', () => storyPreview.style.backgroundColor = storyBgColor.value);
+    storyTextColor.addEventListener('input', () => storyCreatorText.style.color = storyTextColor.value);
+    
+    tabPeople.onclick = () => activateTab(tabPeople);
+    tabRequests.onclick = () => activateTab(tabRequests);
+    tabFriends.onclick = () => activateTab(tabFriends);
+
+    chatForm.addEventListener('submit', e => { e.preventDefault(); sendMessage(inputMessage.value); });
+    saveSettingsBtn.onclick = saveUserSettings;
+    
+    initializeLive();
+    
+    onAuthStateChanged(auth, user => {
+      if (user) {
+        currentUser = user; 
+        currentUserId = user.uid;
+        lastKnownDisplayName = getDisplayName(user);
+        
+        const userRef = ref(db, `users/${currentUserId}`);
+        const presenceRef = ref(db, `.info/connected`);
+        
+        onValue(presenceRef, (snap) => {
+            if (snap.val() === true) {
+                const userData = { 
+                    online: true, 
+                    displayName: lastKnownDisplayName, 
+                    email: user.email,
+                    ...(allUsersCache[currentUserId] || {})
+                };
+                set(userRef, userData);
+                onDisconnect(userRef).update({ online: false });
+            }
+        });
+
+        const currentUserData = allUsersCache[currentUserId] || {};
+        const newAvatar = createAvatarElement(currentUserData); 
+        newAvatar.id = 'userAvatar';
+        document.getElementById('userAvatar')?.replaceWith(newAvatar);
+        
+        checkFriendRequests();
+        checkUnreadMessages();
+        checkUnreadNotifications();
+        setupFriendsSystemListeners();
+        
+        switchView('home');
+      } else {
+        if(postsListenerUnsubscribe) off(postsListenerUnsubscribe);
+        Object.values(friendsSystemListeners).forEach(unsub => off(unsub));
+        Object.values(chatListeners).forEach(listeners => {
+          if (listeners.lastMsgUnsub) off(listeners.lastMsgUnsub);
+          if (listeners.onlineStatusUnsub) off(listeners.onlineStatusUnsub);
+        });
+        currentUser = null;
+        currentUserId = null;
+        window.location.href = '/index.html';
+      }
+    });  
+  }
+
+  initialize();
+</script>
+</body>
+</html>
